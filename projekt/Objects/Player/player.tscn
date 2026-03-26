@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d3vemvokgbrek"]
 
-[ext_resource type="Texture2D" uid="uid://6su7pmx3glmo" path="res://Objects/Player/Sprite/Spaceship_3.png" id="1_156m4"]
 [ext_resource type="Script" uid="uid://bs5j25fhamkc4" path="res://Scripts/player.gd" id="1_yw17q"]
 [ext_resource type="PackedScene" uid="uid://xfh5xgx2q0j5" path="res://Objects/Laser/laser_blue.tscn" id="2_l2ya6"]
+[ext_resource type="Texture2D" uid="uid://dn4nfuv6x55fl" path="res://Objects/Player/Sprite/Player_1.png" id="3_l2ya6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yw17q"]
 radius = 95.0
@@ -15,12 +15,13 @@ script = ExtResource("1_yw17q")
 laser_scene = ExtResource("2_l2ya6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001116472]
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("1_156m4")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_l2ya6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797824101]
-scale = Vector2(0.1, 0.1)
+position = Vector2(0, -2)
+scale = Vector2(0.05699908, -0.055)
 shape = SubResource("CapsuleShape2D_yw17q")
 
 [node name="Muzzle" type="Node2D" parent="." unique_id=533465323]
-position = Vector2(0, -30)
+position = Vector2(0, -16)

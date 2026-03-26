@@ -12,8 +12,8 @@ func _ready() -> void:
 
 
 func generateMap() -> void:
-	for x in range(640):
-		for y in range(360):
+	for x in range(480):
+		for y in range(270):
 			var noiseVal := fnl.get_noise_2d(x,y)
 			if noiseVal < 0.15:
 				set_cell(Vector2i(x, y), 0, Vector2i(1, 1))
