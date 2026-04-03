@@ -1,2 +1,4 @@
 res://Scene/main_menu.tscn
-res://Scripts/Low_lvl_networking/low_lvl_network_handler.gd
+res://Scripts/Low_lvl_networking/low_lvl_ui.gd
+res://Scripts/Low_lvl_networking/packet_info.gd
+res://Scripts/Low_lvl_networking/id_assignement.gd
