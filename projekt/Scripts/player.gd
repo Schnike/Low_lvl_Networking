@@ -10,7 +10,20 @@ signal laser_shot(laser)
 
 @export var laser_scene: PackedScene
 
+var is_authority: bool:
+	get: return !LowLvlNetworkHandler.is_server && owner_id == ClientNetworkGlobales.id
+
+var owner_id: int
 var shoot_cd = false
+
+
+func _enter_tree() -> void:
+	ServerNetworkGlobals.handle_player_position.connect(server_handle_player_position)
+	ClientNetworkGlobales.handle_player_position.connect(client_handle_player_position)
+
+func _exit_tree() -> void:
+	ServerNetworkGlobals.handle_player_position.disconnect(server_handle_player_position)
+	ClientNetworkGlobales.handle_player_position.disconnect(client_handle_player_position)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_pressed("shoot"):
@@ -21,7 +34,9 @@ func _process(_delta: float) -> void:
 			shoot_cd = false
 
 func _physics_process(delta: float) -> void:
-
+	
+	if !is_authority: return
+	
 	var input_vector := Vector2(0, Input.get_axis("move_foward", "move_backward"))
 	velocity += input_vector.rotated(rotation) * acceleration
 	velocity = velocity.limit_length(max_speed)
@@ -46,8 +61,22 @@ func _physics_process(delta: float) -> void:
 	elif global_position.x > screen_size.x:
 		global_position.x = 0
 		
+	PlayerPosition.create(owner_id, global_position).send(LowLvlNetworkHandler.server_peer)
+		
 func shoot_laser():
 	var l = laser_scene.instantiate()
 	l.global_position = muzzle.global_position
 	l.rotation = rotation
-	emit_signal("laser_shot", l)
+	#emit_signal("laser_shot", l)
+
+
+func server_handle_player_position(peer_id: int, player_position: PlayerPosition) -> void:
+	if owner_id != peer_id: return
+	
+	global_position = player_position.position
+	PlayerPosition.create(owner_id, global_position).broadcast(LowLvlNetworkHandler.connection)
+	
+func client_handle_player_position(player_position: PlayerPosition) -> void:
+	if is_authority || owner_id != player_position.id: return
+	
+	global_position = player_position.position

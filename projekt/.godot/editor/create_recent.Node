@@ -1,3 +1,5 @@
+Node2D
+Node
 Panel
 Button
 MenuBar
@@ -10,6 +12,3 @@ MarginContainer
 RigidBody2D
 TileMapLayer
 TileMap
-Node
-Node2D
-Timer

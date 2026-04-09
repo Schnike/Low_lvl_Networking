@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 LowLvlNetworkHandler="*uid://d2be2jwfg42nq"
+ClientNetworkGlobales="*uid://c1vnapsijgaxr"
+ServerNetworkGlobals="*uid://bl25hw8gcc6gr"
 
 [display]
 

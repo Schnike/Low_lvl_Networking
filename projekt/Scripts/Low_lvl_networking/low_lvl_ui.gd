@@ -1,10 +1,17 @@
-extends Node
+extends Container
+class_name MainMenuUI
+
+func _on_join_pressed() -> void:
+	hide_menu()
+	LowLvlNetworkHandler.start_client()
 
 
-
-func _on_server_pressed() -> void:
+func _on_host_pressed() -> void:
+	hide_menu()
 	LowLvlNetworkHandler.start_server()
 
+func show_menu():
+	show()
 
-func _on_client_pressed() -> void:
-	LowLvlNetworkHandler.start_client()
+func hide_menu():
+	hide()

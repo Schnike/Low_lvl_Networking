@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cl0ev00cjs4ud"]
 
 [ext_resource type="Script" uid="uid://d0pmapk15ynxe" path="res://Scripts/main_scene.gd" id="1_31fxm"]
-[ext_resource type="PackedScene" uid="uid://d3vemvokgbrek" path="res://Objects/Player/player.tscn" id="1_j4qrl"]
 [ext_resource type="Texture2D" uid="uid://ce66mw4yraflp" path="res://icon.svg" id="3_4kvl3"]
+[ext_resource type="Script" uid="uid://5iwvokiihpu8" path="res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd" id="4_4kvl3"]
 [ext_resource type="Script" uid="uid://b3x8wtce0hgwt" path="res://Scripts/tile_map.gd" id="4_lttqn"]
+[ext_resource type="PackedScene" uid="uid://dvbacrdiy85kg" path="res://Scene/main_menu.tscn" id="6_lee88"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lee88"]
 texture = ExtResource("3_4kvl3")
@@ -22,12 +23,24 @@ script = ExtResource("1_31fxm")
 
 [node name="Lasers" type="Node" parent="Lasers" unique_id=1517784953]
 
-[node name="Player" parent="." unique_id=173518233 instance=ExtResource("1_j4qrl")]
-position = Vector2(453, 261)
-
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1109689420]
 show_behind_parent = true
 tile_set = SubResource("TileSet_1d8q1")
 occlusion_enabled = false
 use_kinematic_bodies = true
 script = ExtResource("4_lttqn")
+
+[node name="PlayerSpawner" type="Node2D" parent="." unique_id=1096384412]
+position = Vector2(964, 536)
+script = ExtResource("4_4kvl3")
+
+[node name="MainMenuUI" parent="." unique_id=622700094 instance=ExtResource("6_lee88")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -10.0
+offset_top = -44.0
+offset_right = 1984.0
+offset_bottom = 1030.0
+grow_horizontal = 1
+grow_vertical = 1
