@@ -1,5 +1,2 @@
-res://Scene/main_scene.tscn
+res://Scene/MENU_SCENE.tscn
 res://Scripts/Low_lvl_networking/low_lvl_ui.gd
-res://Scene/main_menu.tscn
-res://Scripts/main_scene.gd
-res://Scripts/player.gd

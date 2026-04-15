@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bxckv1vypbbc2"]
+
+[ext_resource type="Script" uid="uid://kcwtnluk80yv" path="res://Scripts/lobby/waiting_room.gd" id="1_36l3j"]
+
+[node name="WaitingRoomScene" type="Control" unique_id=1382720962]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_36l3j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=986688280]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1292616448]
+layout_mode = 2
+text = "Warteraum"
+
+[node name="player_count_label" type="Label" parent="VBoxContainer" unique_id=485017270]
+layout_mode = 2
+
+[node name="player_list" type="VBoxContainer" parent="VBoxContainer" unique_id=369253167]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1163359233]
+layout_mode = 2
+
+[node name="start_button" type="Button" parent="VBoxContainer" unique_id=2006948772]
+layout_mode = 2
+text = "Spiel starten"
+
+[node name="leave_button" type="Button" parent="VBoxContainer" unique_id=662420040]
+layout_mode = 2
+text = "Verlassen"
+
+[connection signal="pressed" from="VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/leave_button" to="." method="_on_leave_button_pressed"]

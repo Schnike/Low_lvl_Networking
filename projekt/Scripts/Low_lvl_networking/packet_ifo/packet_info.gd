@@ -3,6 +3,10 @@ class_name PacketInfo
 
 enum PACKET_TYPE{
 	ID_ASSIGNMENT = 0,
+	LOBBY_INFO      = 1,  # Client → Server: eigener Name nach Connect
+	LOBBY_STATE     = 2,  # Server → Client: alle aktuellen Spieler
+	PLAYER_LEFT     = 3,  # Server → alle:  wer hat die Lobby verlassen
+	GAME_START      = 4,  # Server → alle:  Spiel startet
 	PLAYER_POSITION = 10, 
 }
 
