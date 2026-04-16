@@ -56,5 +56,4 @@ func _on_host_button_pressed() -> void:
 	
 	# Host direkt in Lobby eintragen und Warteraum laden
 	ServerNetworkGlobals.lobby_players[0] = player_name
-	ServerNetworkGlobals.player_joined_lobby.emit(0, player_name)
 	get_tree().change_scene_to_file(WAITING_ROOM_SCENE)

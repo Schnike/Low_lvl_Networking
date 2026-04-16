@@ -7,6 +7,7 @@ enum PACKET_TYPE{
 	LOBBY_STATE     = 2,  # Server → Client: alle aktuellen Spieler
 	PLAYER_LEFT     = 3,  # Server → alle:  wer hat die Lobby verlassen
 	GAME_START      = 4,  # Server → alle:  Spiel startet
+	PLAYER_ROTATION = 9,
 	PLAYER_POSITION = 10, 
 }
 
@@ -27,4 +28,4 @@ func send(target: ENetPacketPeer) -> void:
 	target.send(0, encode(), flag)
 	
 func broadcast(server: ENetConnection) -> void:
-	server.send(0, encode(), flag)
+	server.broadcast(0, encode(), flag)

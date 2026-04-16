@@ -7,11 +7,13 @@
 class_name LobbyInfo extends PacketInfo
 
 var player_name: String
+var peer_id: int  
 
-static func create(name: String) -> LobbyInfo:
+static func create(id: int, name: String) -> LobbyInfo:
 	var info := LobbyInfo.new()
 	info.packet_type = PACKET_TYPE.LOBBY_INFO
 	info.flag = ENetPacketPeer.FLAG_RELIABLE
+	info.peer_id = id
 	info.player_name = name
 	return info
 
@@ -22,10 +24,11 @@ static func create_from_data(data: PackedByteArray) -> LobbyInfo:
 
 func encode() -> PackedByteArray:
 	var data: PackedByteArray = super.encode()
-	var name_bytes := player_name.to_utf8_buffer()
-	data.append_array(name_bytes)
+	data.append(peer_id)          # Byte[1] = peer_id
+	data.append_array(player_name.to_utf8_buffer()) # Byte[2..] = name
 	return data
 
 func decode(data: PackedByteArray) -> void:
 	super.decode(data)
-	player_name = data.slice(1).get_string_from_utf8()
+	peer_id = data.decode_u8(1)
+	player_name = data.slice(2).get_string_from_utf8()

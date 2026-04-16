@@ -11,7 +11,7 @@ signal one_disconnected_from_server()
 signal on_client_packet(data: PackedByteArray)
 
 # Server variables
-var available_peer_ids: Array = range(255, -1, -1)
+var available_peer_ids: Array = range(255, 0, -1)
 var client_peers: Dictionary[int, ENetPacketPeer]
 
 # Client variables

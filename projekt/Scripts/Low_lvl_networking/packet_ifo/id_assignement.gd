@@ -29,4 +29,4 @@ func decode(data: PackedByteArray) -> void:
 	super.decode(data)
 	id = data.decode_u8(1)
 	for i in range(2, data.size()):
-		remote_ids.append(data.decode_u8(1))
+		remote_ids.append(data.decode_u8(i))

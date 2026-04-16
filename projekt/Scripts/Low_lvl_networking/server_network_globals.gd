@@ -57,7 +57,7 @@ func _handle_lobby_info(peer_id: int, data: PackedByteArray) -> void:
 		LobbyState.create(lobby_players).send(peer)
 	
 	# 2. Alle anderen über den neuen Spieler informieren
-	var join_packet := LobbyInfo.create(name)
+	var join_packet := LobbyInfo.create(peer_id, name)
 	join_packet.packet_type = PacketInfo.PACKET_TYPE.LOBBY_INFO
 	for pid in LowLvlNetworkHandler.client_peers:
 		if pid == peer_id:

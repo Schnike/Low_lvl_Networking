@@ -1,2 +1,10 @@
-res://Scene/MENU_SCENE.tscn
+res://Scene/GAME_SCENE.tscn
 res://Scripts/Low_lvl_networking/low_lvl_ui.gd
+res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd
+res://Scene/MENU_SCENE.tscn
+res://Scripts/lobby/lobby_info.gd
+res://Scripts/Low_lvl_networking/server_network_globals.gd
+res://Scripts/Low_lvl_networking/client_network_globales.gd
+res://Scripts/lobby/waiting_room.gd
+res://Scene/WAITING_ROOM_SCENE.tscn
+res://Scripts/Low_lvl_networking/low_lvl_network_handler.gd

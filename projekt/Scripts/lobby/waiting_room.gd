@@ -26,19 +26,20 @@ func _ready() -> void:
 		ServerNetworkGlobals.player_joined_lobby.connect(_on_player_joined)
 		ServerNetworkGlobals.player_left_lobby.connect(_on_player_left)
 		ServerNetworkGlobals.game_started.connect(_on_game_start)
-		_rebuild_from(ServerNetworkGlobals.lobby_players)
+		_rebuild_from.call_deferred(ServerNetworkGlobals.lobby_players)
 	else:
 		ClientNetworkGlobales.player_joined_lobby.connect(_on_player_joined)
 		ClientNetworkGlobales.player_left_lobby.connect(_on_player_left)
 		ClientNetworkGlobales.lobby_state_received.connect(_rebuild_from)
 		ClientNetworkGlobales.game_start_received.connect(_on_game_start)
 		LowLvlNetworkHandler.one_disconnected_from_server.connect(_on_disconnected)
-		_rebuild_from(ClientNetworkGlobales.lobby_players)
+		_rebuild_from.call_deferred(ClientNetworkGlobales.lobby_players)
 
 # ── Lobby Events ───────────────────────────────────────────────────────────
 
 func _on_player_joined(peer_id: int, player_name: String) -> void:
 	_add_entry(peer_id, player_name)
+	print("player "+player_name+" joined")
 	_update_count()
 
 func _on_player_left(peer_id: int) -> void:
@@ -57,7 +58,7 @@ func _on_disconnected() -> void:
 
 func _rebuild_from(players: Dictionary) -> void:
 	for child in player_list.get_children():
-		child.queue_free()
+		child.free()
 	for pid in players:
 		_add_entry(pid, players[pid])
 	_update_count()
@@ -78,6 +79,7 @@ func _update_count() -> void:
 		count = ServerNetworkGlobals.lobby_players.size()
 	else:
 		count = ClientNetworkGlobales.lobby_players.size()
+	print("Player Count: ", count)
 	player_count_label.text = "Spieler: %d" % count
 
 # ── Button Events ──────────────────────────────────────────────────────────
