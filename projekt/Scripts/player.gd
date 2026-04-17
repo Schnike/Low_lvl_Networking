@@ -11,7 +11,10 @@ signal laser_shot(laser)
 @export var laser_scene: PackedScene
 
 var is_authority: bool:
-	get: return !LowLvlNetworkHandler.is_server && owner_id == ClientNetworkGlobales.id
+	get: 
+		if LowLvlNetworkHandler.is_server:
+			return owner_id == 0
+		return owner_id == ClientNetworkGlobales.id
 
 var owner_id: int
 var shoot_cd = false
@@ -60,8 +63,11 @@ func _physics_process(delta: float) -> void:
 		global_position.x = screen_size.x
 	elif global_position.x > screen_size.x:
 		global_position.x = 0
-		
-	PlayerPosition.create(owner_id, global_position).send(LowLvlNetworkHandler.server_peer)
+	
+	if LowLvlNetworkHandler.is_server:
+		PlayerPosition.create(owner_id, global_position).broadcast(LowLvlNetworkHandler.connection)	
+	else:
+		PlayerPosition.create(owner_id, global_position).send(LowLvlNetworkHandler.server_peer)
 		
 func shoot_laser():
 	var l = laser_scene.instantiate()

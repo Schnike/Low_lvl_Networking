@@ -1,6 +1,8 @@
 extends Node2D
+## Node-Struktur (im Editor erstellen):
+## 2D Node (GAME_SCENE)  ← dieses Script
+## └── PlayerSpawner
 
-#@onready var lasers = $Lasers
 #@onready var player = $Player
 
 

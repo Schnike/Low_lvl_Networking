@@ -4,10 +4,15 @@ const LOW_LEVEL_NETWORK_PLAYER = preload("res://Objects/Player/player.tscn")
 
 func _ready() -> void:
 	if LowLvlNetworkHandler.is_server:
+		for peer_id in ServerNetworkGlobals.peer_ids:
+			spawn_player(peer_id)
 		LowLvlNetworkHandler.on_peer_connected.connect(spawn_player)
 	else:
-		ClientNetworkGlobales.handle_local_id_assignment.connect(spawn_player)
-		ClientNetworkGlobales.handle_remote_id_assignment.connect(spawn_player)
+		if ClientNetworkGlobales.id != -1:
+			spawn_player(ClientNetworkGlobales.id)
+		for remote_id in ClientNetworkGlobales.remote_ids:
+			if remote_id != ClientNetworkGlobales.id:
+				spawn_player(remote_id)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -53,7 +53,6 @@ func _on_host_button_pressed() -> void:
 	
 	_set_status("Starte Server ...")
 	LowLvlNetworkHandler.start_server()
-	
-	# Host direkt in Lobby eintragen und Warteraum laden
-	ServerNetworkGlobals.lobby_players[0] = player_name
+	ServerNetworkGlobals.peer_ids.append(0)
+	ServerNetworkGlobals.lobby_players[0] = player_name # Host direkt in Lobby eintragen und Warteraum laden
 	get_tree().change_scene_to_file(WAITING_ROOM_SCENE)
