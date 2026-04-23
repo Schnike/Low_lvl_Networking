@@ -48,7 +48,11 @@ func _on_player_left(peer_id: int) -> void:
 			child.queue_free()
 	_update_count()
 
-func _on_game_start() -> void:
+func _on_game_start(map_seed: int) -> void:
+	if LowLvlNetworkHandler.is_server:
+		ServerNetworkGlobals.map_seed = map_seed
+	else:
+		ClientNetworkGlobales.map_seed = map_seed
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_disconnected() -> void:

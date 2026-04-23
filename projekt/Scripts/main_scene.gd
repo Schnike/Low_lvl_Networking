@@ -1,13 +1,9 @@
 extends Node2D
-## Node-Struktur (im Editor erstellen):
-## 2D Node (GAME_SCENE)  ← dieses Script
-## └── PlayerSpawner
 
-#@onready var player = $Player
+@onready var spawner: ObjectSpawner = $ObjectSpawner
 
-
-#func _ready():
-	#player.connect("laser_shot", _on_player_laser_shot)
-	
-#func _on_player_laser_shot(laser):
-	#lasers.add_child(laser)
+func _ready():
+	var map_seed: int
+	seed(map_seed)
+	for i in 20:  # Wie viele Asteroiden du willst
+		spawner.spawn_random()

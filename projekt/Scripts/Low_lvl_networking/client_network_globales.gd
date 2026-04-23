@@ -3,6 +3,8 @@ extends Node
 signal handle_local_id_assignment(local_id: int)
 signal handle_remote_id_assignment(remote_id: int)
 signal handle_player_position(player_position: PlayerPosition)
+signal handle_laser_position(laser_position: LaserPosition)
+signal laser_spawn_received(spawn: LaserSpawn)
  
 # Lobby-Signale
 signal player_joined_lobby(peer_id: int, player_name: String)
@@ -12,12 +14,9 @@ signal game_start_received()
  
 var id: int = -1
 var remote_ids: Array[int]
- 
-## peer_id → player_name (lokale Kopie der Lobby)
 var lobby_players: Dictionary = {}
- 
-## Wird gesetzt bevor start_client() aufgerufen wird
 var local_player_name: String = "Spieler"
+var map_seed: int = 0
  
 func _ready() -> void:
 	LowLvlNetworkHandler.on_client_packet.connect(on_client_packet)
@@ -35,6 +34,13 @@ func on_client_packet(data: PackedByteArray) -> void:
 			manage_ids(IDAssignement.create_from_data(data))
 		PacketInfo.PACKET_TYPE.PLAYER_POSITION:
 			handle_player_position.emit(PlayerPosition.create_from_data(data))
+		PacketInfo.PACKET_TYPE.LASER_POSITION:
+			handle_laser_position.emit(LaserPosition.create_from_data(data))
+		PacketInfo.PACKET_TYPE.LASER_SPAWN:
+			laser_spawn_received.emit(LaserSpawn.create_from_data(data))
+		PacketInfo.PACKET_TYPE.GAME_START:
+			var gs := GameStart.create_from_data(data)
+			game_start_received.emit(gs.map_seed)
 		PacketInfo.PACKET_TYPE.LOBBY_INFO:
 			_handle_lobby_info(data)
 		PacketInfo.PACKET_TYPE.LOBBY_STATE:

@@ -1,14 +1,15 @@
 extends Node
- 
+
+signal handle_laser_position(peer_id: int, laser_position: LaserPosition)
+signal laser_spawn_received(spawn: LaserSpawn)
 signal handle_player_position(peer_id: int, player_position: PlayerPosition)
 signal player_joined_lobby(peer_id: int, player_name: String)
 signal player_left_lobby(peer_id: int)
-signal game_started()
- 
+signal game_started(map_seed: int)
+
 var peer_ids: Array[int]
- 
-## peer_id → player_name  (nur in der Lobby befüllte)
 var lobby_players: Dictionary = {}
+var map_seed: int = 0
  
 func _ready() -> void:
 	LowLvlNetworkHandler.on_peer_connected.connect(on_peer_connected)
@@ -33,13 +34,19 @@ func one_server_packet(peer_id: int, data: PackedByteArray) -> void:
 	match packet_type:
 		PacketInfo.PACKET_TYPE.PLAYER_POSITION:
 			handle_player_position.emit(peer_id, PlayerPosition.create_from_data(data))
-		
+		PacketInfo.PACKET_TYPE.LASER_POSITION:
+			handle_laser_position.emit(peer_id, LaserPosition.create_from_data(data))
+		PacketInfo.PACKET_TYPE.LASER_SPAWN:
+			_handle_laser_spawn(peer_id, data)
 		PacketInfo.PACKET_TYPE.LOBBY_INFO:
 			_handle_lobby_info(peer_id, data)
 		
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
- 
+func _handle_laser_spawn(peer_id: int, data: PackedByteArray) -> void:
+	LaserSpawn.create_from_data(data).broadcast(LowLvlNetworkHandler.connection)
+	laser_spawn_received.emit(LaserSpawn.create_from_data(data))
+
 # ── Lobby ──────────────────────────────────────────────────────────────────
  
 func _handle_lobby_info(peer_id: int, data: PackedByteArray) -> void:
@@ -68,5 +75,7 @@ func start_game() -> void:
 	if not LowLvlNetworkHandler.is_server:
 		push_error("Nur der Server kann das Spiel starten!")
 		return
-	GameStart.create().broadcast(LowLvlNetworkHandler.connection)
-	game_started.emit()
+	var gs := GameStart.create()
+	map_seed = gs.map_seed
+	gs.broadcast(LowLvlNetworkHandler.connection)
+	game_started.emit(map_seed)

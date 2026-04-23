@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dgpna3omh7dhf"]
+
+[ext_resource type="Texture2D" uid="uid://bhaqekirqltmy" path="res://Objects/Astroids/Sprite/sprite_1.png" id="1_smtx4"]
+
+[node name="Astroid1" type="StaticBody2D" unique_id=1381539460]
+collision_layer = 4
+collision_mask = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1707273852]
+texture = ExtResource("1_smtx4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=447139420]
+polygon = PackedVector2Array(-21, 17, -8, 28, 14, 15, 23, 1, 23, -20, 15, -26, 8, -26, 1, -18, -4, -19, -20, -23, -25, -18, -17, 5)

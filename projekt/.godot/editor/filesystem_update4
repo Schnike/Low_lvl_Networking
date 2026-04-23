@@ -1,3 +1,6 @@
 res://Scene/GAME_SCENE.tscn
-res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd
-res://Objects/Player/player.tscn
+res://Scripts/lobby/game_start.gd
+res://Scripts/main_scene.gd
+res://Scripts/Low_lvl_networking/client_network_globales.gd
+res://Scripts/lobby/waiting_room.gd
+res://Scripts/Low_lvl_networking/server_network_globals.gd

@@ -7,7 +7,8 @@ enum PACKET_TYPE{
 	LOBBY_STATE     = 2,  # Server → Client: alle aktuellen Spieler
 	PLAYER_LEFT     = 3,  # Server → alle:  wer hat die Lobby verlassen
 	GAME_START      = 4,  # Server → alle:  Spiel startet
-	PLAYER_ROTATION = 9,
+	LASER_SPAWN = 8,
+	LASER_POSITION = 9,
 	PLAYER_POSITION = 10, 
 }
 

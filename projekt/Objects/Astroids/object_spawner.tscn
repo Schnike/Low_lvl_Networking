@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dxptp6n6spu4f"]
+
+[ext_resource type="Script" uid="uid://cuwuf72i5h6wt" path="res://Scripts/object_spawner.gd" id="1_b00m8"]
+[ext_resource type="PackedScene" uid="uid://dgpna3omh7dhf" path="res://Objects/Astroids/Astroid_s_1.tscn" id="2_x8o5p"]
+[ext_resource type="PackedScene" uid="uid://cq183i50i3kg" path="res://Objects/Astroids/Astroid_m_1.tscn" id="3_j1t5b"]
+[ext_resource type="PackedScene" uid="uid://c881i2fg2dua" path="res://Objects/Astroids/Astroid_m_2.tscn" id="4_njdrr"]
+[ext_resource type="PackedScene" uid="uid://ctbrenguwb45y" path="res://Objects/Astroids/Astroid_s_2.tscn" id="5_njue5"]
+[ext_resource type="PackedScene" uid="uid://cjp1guq3x31r2" path="res://Objects/Astroids/Astroid_b_1.tscn" id="6_864bt"]
+[ext_resource type="PackedScene" uid="uid://dtc2ajn81snj4" path="res://Objects/Astroids/Astroid_s_3.tscn" id="7_p4cyi"]
+[ext_resource type="PackedScene" uid="uid://dqufvvwbulrfg" path="res://Objects/Astroids/Astroid_m_3.tscn" id="7_x8o5p"]
+[ext_resource type="PackedScene" uid="uid://dk1yxq57ill1p" path="res://Objects/Astroids/Astroid_m_4.tscn" id="9_fmaj6"]
+[ext_resource type="PackedScene" uid="uid://dyb8sef6n27ap" path="res://Objects/Astroids/Astroid_m_5.tscn" id="10_da734"]
+[ext_resource type="PackedScene" uid="uid://ckkjs3aqd7wdl" path="res://Objects/Astroids/Astroid_m_6.tscn" id="11_4eewm"]
+[ext_resource type="PackedScene" uid="uid://d2jvc7055k4a2" path="res://Objects/Astroids/Astroid_b_2.tscn" id="12_x6ly2"]
+[ext_resource type="PackedScene" uid="uid://cn8qo3k0qmf0h" path="res://Objects/Astroids/Astroid_b_3.tscn" id="13_ks04e"]
+
+[node name="ObjectSpawner" type="Node2D" unique_id=1102732283]
+script = ExtResource("1_b00m8")
+astroids_small = [ExtResource("2_x8o5p"), ExtResource("5_njue5"), ExtResource("7_p4cyi")]
+astroids_middle = [ExtResource("3_j1t5b"), ExtResource("4_njdrr"), ExtResource("7_x8o5p"), ExtResource("9_fmaj6"), ExtResource("10_da734"), ExtResource("11_4eewm")]
+astroids_big = [ExtResource("6_864bt"), ExtResource("12_x6ly2"), ExtResource("13_ks04e")]
+
+[node name="Visualizer2D" type="Control" parent="." unique_id=1649611350]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

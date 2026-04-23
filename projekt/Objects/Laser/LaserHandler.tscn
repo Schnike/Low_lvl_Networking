@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://djceopgp7sq1k"]
+
+[ext_resource type="Script" uid="uid://cfmty6ai5lew0" path="res://Scripts/Low_lvl_networking/laser_spawner_handler.gd" id="1_8nx5k"]
+[ext_resource type="PackedScene" uid="uid://xfh5xgx2q0j5" path="res://Objects/Laser/laser_blue.tscn" id="2_wc1ce"]
+
+[node name="LaserHandler" type="Node" unique_id=1974505516]
+script = ExtResource("1_8nx5k")
+laser_scene = ExtResource("2_wc1ce")
