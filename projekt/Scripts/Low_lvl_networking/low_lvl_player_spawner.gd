@@ -1,6 +1,17 @@
 extends Node
 
 const LOW_LEVEL_NETWORK_PLAYER = preload("res://Objects/Player/player.tscn")
+## Mindestabstand zwischen Spawn-Punkten
+const MIN_DISTANCE   := 150.0
+## Radius der Overlap-Prüfung (sollte MIN_DISTANCE / 2 sein)
+const CHECK_RADIUS   := 75.0
+## Abstand zum Bildschirmrand
+const SPAWN_MARGIN   := 120.0
+## Maximale Versuche bevor Fallback genutzt wird
+const MAX_ATTEMPTS   := 30
+ 
+## Bereits belegte Spawn-Positionen in dieser Session
+var _used_positions: Array[Vector2] = []
 
 func _ready() -> void:
 	if LowLvlNetworkHandler.is_server:
@@ -19,5 +30,72 @@ func _ready() -> void:
 func spawn_player(id: int) -> void:
 	var player = LOW_LEVEL_NETWORK_PLAYER.instantiate()
 	player.owner_id = id
-	player.name = str(id) # optional
-	call_deferred("add_child", player)
+	player.name = str(id)
+	add_child(player)
+	var is_local: bool = (LowLvlNetworkHandler.is_server and id == 0) \
+						 or (not LowLvlNetworkHandler.is_server and id == ClientNetworkGlobales.id)
+	if is_local:
+		var pos: Vector2 = await _find_spawn_position()
+		player.global_position = pos
+		_used_positions.append(pos)
+
+## Sucht per Area2D-Overlap eine freie Spawn-Position.
+## Gibt einen Fallback-Punkt zurück wenn nach MAX_ATTEMPTS kein freier Platz
+## gefunden wurde.
+func _find_spawn_position() -> Vector2:
+	var screen: Vector2 = get_viewport().size
+ 
+	# Temporäre Area2D zum Prüfen aufbauen
+	var check_area := Area2D.new()
+	var col        := CollisionShape2D.new()
+	var circle     := CircleShape2D.new()
+	circle.radius  = CHECK_RADIUS
+	col.shape      = circle
+	check_area.add_child(col)
+	# Kollisionsmaske so setzen dass Asteroiden erkannt werden
+	check_area.collision_mask = 3
+	add_child(check_area)
+ 
+	var result := Vector2.ZERO
+	var found  := false
+ 
+	for _attempt in MAX_ATTEMPTS:
+		var candidate := Vector2(
+			randf_range(SPAWN_MARGIN, screen.x - SPAWN_MARGIN),
+			randf_range(SPAWN_MARGIN, screen.y - SPAWN_MARGIN)
+		)
+ 
+		# 1) Mindestabstand zu bereits gesetzten Spawn-Punkten prüfen
+		if _too_close_to_used(candidate):
+			continue
+ 
+		# 2) Area2D an Kandidaten-Position setzen und einen Physics-Frame warten,
+		#    damit Godot die Überlappungen berechnen kann
+		check_area.global_position = candidate
+		await get_tree().physics_frame
+ 
+		# 3) Asteroiden / andere PhysicsBodies im Radius prüfen
+		if check_area.has_overlapping_bodies():
+			continue
+ 
+		result = candidate
+		found  = true
+		break
+ 
+	check_area.queue_free()
+ 
+	if not found:
+		push_warning("LowLvlPlayerSpawner: Kein freier Spawn-Punkt nach %d Versuchen – Fallback!" % MAX_ATTEMPTS)
+		result = Vector2(
+			randf_range(SPAWN_MARGIN, screen.x - SPAWN_MARGIN),
+			randf_range(SPAWN_MARGIN, screen.y - SPAWN_MARGIN)
+		)
+ 
+	return result
+ 
+ 
+func _too_close_to_used(candidate: Vector2) -> bool:
+	for used in _used_positions:
+		if candidate.distance_to(used) < MIN_DISTANCE:
+			return true
+	return false
