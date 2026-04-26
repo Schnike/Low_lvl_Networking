@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://tfb2hnjrqmu2"]
 
 [ext_resource type="Script" uid="uid://bhvemftu4etcv" path="res://Scripts/Low_lvl_networking/low_lvl_ui.gd" id="1_kwxli"]
+[ext_resource type="FontFile" uid="uid://clnsyjrv6xnfn" path="res://Font/toxigenesis.rg-bold.otf" id="2_bc5s1"]
+[ext_resource type="Texture2D" uid="uid://bkrppa7xqiyee" path="res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Blue Nebula/Blue_Nebula_08-1024x1024.png" id="2_kwxli"]
 
 [node name="MenuScene" type="Control" unique_id=563334694]
 layout_mode = 3
@@ -11,29 +13,64 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kwxli")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1070771178]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="TextureRect" type="TextureRect" parent="." unique_id=35012682]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1070.0
+offset_top = -788.0
+offset_right = 1070.0
+offset_bottom = 788.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kwxli")
+stretch_mode = 1
 
-[node name="name_input" type="LineEdit" parent="VBoxContainer" unique_id=274033741]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1347715837]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -241.0
+offset_top = -116.0
+offset_right = 241.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titel" type="Label" parent="VBoxContainer" unique_id=1743819892]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bc5s1")
+theme_override_font_sizes/font_size = 54
+text = "SPACE BATTLE"
+horizontal_alignment = 1
+
+[node name="search_game" type="VBoxContainer" parent="VBoxContainer" unique_id=1070771178]
+layout_mode = 2
+
+[node name="name_input" type="LineEdit" parent="VBoxContainer/search_game" unique_id=274033741]
 layout_mode = 2
 placeholder_text = "Dein Name"
 
-[node name="ip_input" type="LineEdit" parent="VBoxContainer" unique_id=1472246088]
+[node name="ip_input" type="LineEdit" parent="VBoxContainer/search_game" unique_id=1472246088]
 layout_mode = 2
 placeholder_text = "127.0.0.1"
 
-[node name="join_button" type="Button" parent="VBoxContainer" unique_id=1260484324]
+[node name="join_button" type="Button" parent="VBoxContainer/search_game" unique_id=1260484324]
 layout_mode = 2
 text = "Beitreten"
 
-[node name="host_button" type="Button" parent="VBoxContainer" unique_id=381921812]
+[node name="host_button" type="Button" parent="VBoxContainer/search_game" unique_id=381921812]
 layout_mode = 2
 text = "Server hosten"
 
-[node name="status_label" type="Label" parent="VBoxContainer" unique_id=72699241]
+[node name="status_label" type="Label" parent="VBoxContainer/search_game" unique_id=72699241]
 layout_mode = 2
 
-[connection signal="pressed" from="VBoxContainer/join_button" to="." method="_on_join_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/host_button" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/search_game/join_button" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/search_game/host_button" to="." method="_on_host_button_pressed"]

@@ -10,9 +10,9 @@ class_name MainMenuUI
 ##     ├── Button    → host_button   Text: "Server hosten"
 ##     └── Label     → status_label
  
-@onready var name_input   : LineEdit = $VBoxContainer/name_input
-@onready var ip_input     : LineEdit = $VBoxContainer/ip_input
-@onready var status_label : Label    = $VBoxContainer/status_label
+@onready var name_input   : LineEdit = $VBoxContainer/search_game/name_input
+@onready var ip_input     : LineEdit = $VBoxContainer/search_game/ip_input
+@onready var status_label : Label    = $VBoxContainer/search_game/status_label
  
 const WAITING_ROOM_SCENE = "res://Scene/WAITING_ROOM_SCENE.tscn"
  

@@ -1,2 +1,8 @@
 res://Objects/Player/player.tscn
 res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd
+res://Scene/GAME_SCENE.tscn
+res://Scripts/Shader/sky.tres
+res://Scripts/Shader/sky.gdshader
+res://Scene/MENU_SCENE.tscn
+res://Scripts/Low_lvl_networking/low_lvl_ui.gd
+res://Scene/WAITING_ROOM_SCENE.tscn

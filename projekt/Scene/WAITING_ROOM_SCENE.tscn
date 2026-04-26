@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxckv1vypbbc2"]
 
 [ext_resource type="Script" uid="uid://kcwtnluk80yv" path="res://Scripts/lobby/waiting_room.gd" id="1_36l3j"]
+[ext_resource type="Texture2D" uid="uid://crpkqu1ogj31r" path="res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Purple Nebula/Purple_Nebula_06-1024x1024.png" id="2_21vom"]
 
 [node name="WaitingRoomScene" type="Control" unique_id=1382720962]
 layout_mode = 3
@@ -11,10 +12,35 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_36l3j")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=863027652]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1076.0
+offset_top = -938.75
+offset_right = 1076.0
+offset_bottom = 938.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_21vom")
+stretch_mode = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=986688280]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -236.0
+offset_right = 140.0
+offset_bottom = 236.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1292616448]
 layout_mode = 2
