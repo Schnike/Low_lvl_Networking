@@ -1,10 +1,10 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1777115194
+::res://::1777206656
 icon.svg::CompressedTexture2D::5119497310043009129::1777114963::1777115195::1::::<><><>0<>0<>4c62893e970f972a913fe0c4ebb919be<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://Font/::1777114963
+::res://Font/::1777115194
 toxigenesis.rg-bold.otf::FontFile::5572891823099165171::1777114963::1777115194::1::::<><><>0<>0<>8bd581f3f160616bfc66d051509c6338<>res://.godot/imported/toxigenesis.rg-bold.otf-d80401009f609b0f5cb6b0bafdc40072.fontdata::
 ::res://Objects/::1777114963
-::res://Objects/Astroids/::1777114963
+::res://Objects/Astroids/::1777117006
 Astroid_b_1.tscn::PackedScene::5437097059502679957::1777114963::0::1::::<><><>0<>0<><>::uid://bhjcdul7cjnch::::res://Objects/Astroids/Sprite/sprite_5.png
 Astroid_b_2.tscn::PackedScene::9074220578299515455::1777114963::0::1::::<><><>0<>0<><>::uid://csp0aabj8s2gn::::res://Objects/Astroids/Sprite/sprite_11.png
 Astroid_b_3.tscn::PackedScene::5754418760823121133::1777114963::0::1::::<><><>0<>0<><>::uid://ul86o5f28i67::::res://Objects/Astroids/Sprite/sprite_12.png
@@ -16,9 +16,9 @@ Astroid_m_5.tscn::PackedScene::8847894700442112983::1777114963::0::1::::<><><>0<
 Astroid_m_6.tscn::PackedScene::5495953649918373113::1777114963::0::1::::<><><>0<>0<><>::uid://crwi6xvod21lg::::res://Objects/Astroids/Sprite/sprite_10.png
 Astroid_s_1.tscn::PackedScene::7612151592961264879::1777114963::0::1::::<><><>0<>0<><>::uid://bhaqekirqltmy::::res://Objects/Astroids/Sprite/sprite_1.png
 Astroid_s_2.tscn::PackedScene::6109533799326086768::1777114963::0::1::::<><><>0<>0<><>::uid://b68nrn1po6lss::::res://Objects/Astroids/Sprite/sprite_7.png
-Astroid_s_3.tscn::PackedScene::8498618688842177811::1777114963::0::1::::<><><>0<>0<><>::uid://c76448epfouvj::::res://Objects/Astroids/Sprite/sprite_6.png
-object_spawner.tscn::PackedScene::8805753180575558631::1777114963::0::1::::<><><>0<>0<><>::uid://cuwuf72i5h6wt::::res://Scripts/object_spawner.gd<>uid://dgpna3omh7dhf::::res://Objects/Astroids/Astroid_s_1.tscn<>uid://cq183i50i3kg::::res://Objects/Astroids/Astroid_m_1.tscn<>uid://c881i2fg2dua::::res://Objects/Astroids/Astroid_m_2.tscn<>uid://ctbrenguwb45y::::res://Objects/Astroids/Astroid_s_2.tscn<>uid://cjp1guq3x31r2::::res://Objects/Astroids/Astroid_b_1.tscn<>uid://dtc2ajn81snj4::::res://Objects/Astroids/Astroid_s_3.tscn<>uid://dqufvvwbulrfg::::res://Objects/Astroids/Astroid_m_3.tscn<>uid://dk1yxq57ill1p::::res://Objects/Astroids/Astroid_m_4.tscn<>uid://dyb8sef6n27ap::::res://Objects/Astroids/Astroid_m_5.tscn<>uid://ckkjs3aqd7wdl::::res://Objects/Astroids/Astroid_m_6.tscn<>uid://d2jvc7055k4a2::::res://Objects/Astroids/Astroid_b_2.tscn<>uid://cn8qo3k0qmf0h::::res://Objects/Astroids/Astroid_b_3.tscn
-::res://Objects/Astroids/Sprite/::1777114963
+Astroid_s_3.tscn::PackedScene::8498618688842177811::1777117006::0::1::::<><><>0<>0<><>::uid://c76448epfouvj::::res://Objects/Astroids/Sprite/sprite_6.png
+object_spawner.tscn::PackedScene::8805753180575558631::1777116931::0::1::::<><><>0<>0<><>::uid://cuwuf72i5h6wt::::res://Scripts/object_spawner.gd<>uid://dgpna3omh7dhf::::res://Objects/Astroids/Astroid_s_1.tscn<>uid://cq183i50i3kg::::res://Objects/Astroids/Astroid_m_1.tscn<>uid://c881i2fg2dua::::res://Objects/Astroids/Astroid_m_2.tscn<>uid://ctbrenguwb45y::::res://Objects/Astroids/Astroid_s_2.tscn<>uid://cjp1guq3x31r2::::res://Objects/Astroids/Astroid_b_1.tscn<>uid://dtc2ajn81snj4::::res://Objects/Astroids/Astroid_s_3.tscn<>uid://dqufvvwbulrfg::::res://Objects/Astroids/Astroid_m_3.tscn<>uid://dk1yxq57ill1p::::res://Objects/Astroids/Astroid_m_4.tscn<>uid://dyb8sef6n27ap::::res://Objects/Astroids/Astroid_m_5.tscn<>uid://ckkjs3aqd7wdl::::res://Objects/Astroids/Astroid_m_6.tscn<>uid://d2jvc7055k4a2::::res://Objects/Astroids/Astroid_b_2.tscn<>uid://cn8qo3k0qmf0h::::res://Objects/Astroids/Astroid_b_3.tscn
+::res://Objects/Astroids/Sprite/::1777115195
 sprite_1.png::CompressedTexture2D::2878721742605385844::1777114963::1777115195::1::::<><><>0<>0<>dac811b90454f8c082f3414f02b5308b<>res://.godot/imported/sprite_1.png-73c66e7783ebfe058c1d81276996e89d.ctex::
 sprite_2.png::CompressedTexture2D::1914832591457044230::1777114963::1777115195::1::::<><><>0<>0<>52ea2c17b6c14cb6922b98f6b207d897<>res://.godot/imported/sprite_2.png-826a2ceb5486d254a64aeb9241ba5aef.ctex::
 sprite_3.png::CompressedTexture2D::2343881593461516646::1777114963::1777115195::1::::<><><>0<>0<>c6daebf755428a3c590e738deff9d710<>res://.godot/imported/sprite_3.png-27419b15bc012908525d72a242fce4e2.ctex::
@@ -32,20 +32,21 @@ sprite_10.png::CompressedTexture2D::6012010356494393836::1777114963::1777115195:
 sprite_11.png::CompressedTexture2D::6068724145999404485::1777114963::1777115195::1::::<><><>0<>0<>7092f1e85dc5a99c22b67c4c3abb8e6d<>res://.godot/imported/sprite_11.png-d50022ecc444724581245d5d9830d1e3.ctex::
 sprite_12.png::CompressedTexture2D::1428544830363250358::1777114963::1777115195::1::::<><><>0<>0<>661e66ea6aef90a89f6096990d686388<>res://.godot/imported/sprite_12.png-a58243bca9b555412f6f047a99710bf2.ctex::
 textures_02_08_25.png::CompressedTexture2D::6621087360446069387::1777114963::1777115195::1::::<><><>0<>0<>76bac91f6aadb6ae1d5ee62ac46b987e<>res://.godot/imported/textures_02_08_25.png-7209d22d0484c19252d5de36ccde2ce0.ctex::
-::res://Objects/Laser/::1777114963
+::res://Objects/Laser/::1777117454
 LaserHandler.tscn::PackedScene::7795359066259548206::1777114963::0::1::::<><><>0<>0<><>::uid://cfmty6ai5lew0::::res://Scripts/Low_lvl_networking/laser_spawner_handler.gd<>uid://xfh5xgx2q0j5::::res://Objects/Laser/laser_blue.tscn
-laser_blue.tscn::PackedScene::1625145103599189572::1777114963::0::1::::<><><>0<>0<><>::uid://dppj5ixw6ovqn::::res://Objects/Laser/Sprite/sprite_23.png<>uid://dfwonumcrhmge::::res://Scripts/laser.gd
+laser_blue.tscn::PackedScene::1625145103599189572::1777117454::0::1::::<><><>0<>0<><>::uid://dppj5ixw6ovqn::::res://Objects/Laser/Sprite/sprite_23.png<>uid://dfwonumcrhmge::::res://Scripts/laser.gd
 laser_handler.tscn::PackedScene::5002497757452674337::1777114963::0::1::::<><><>0<>0<><>::uid://cfmty6ai5lew0::::res://Scripts/Low_lvl_networking/laser_spawner_handler.gd
-::res://Objects/Laser/Sprite/::1777114963
+::res://Objects/Laser/Sprite/::1777115195
 sprite_13.png::CompressedTexture2D::2677526109671417113::1777114963::1777115195::1::::<><><>0<>0<>2b1b65d395ecd96328d1eb788987ab18<>res://.godot/imported/sprite_13.png-65e291d05b6d8f43ac089e236365be48.ctex::
 sprite_16.png::CompressedTexture2D::5592757300986781712::1777114963::1777115195::1::::<><><>0<>0<>db685fb54573b97cddcb26f683ab934f<>res://.godot/imported/sprite_16.png-876352980567391177735d5845b45f8e.ctex::
 sprite_18.png::CompressedTexture2D::943090297072762781::1777114963::1777115195::1::::<><><>0<>0<>659378a6793fbdcbd8c4ede0b969ba00<>res://.godot/imported/sprite_18.png-0b3d8eb56369fd6e245f13c0c526c622.ctex::
 sprite_20.png::CompressedTexture2D::3345565089799693768::1777114963::1777115195::1::::<><><>0<>0<>44c1e28a86d37ed785981d212bdd879b<>res://.godot/imported/sprite_20.png-0aecb9ca0795dfaa8346a1b304818dde.ctex::
 sprite_23.png::CompressedTexture2D::8243660855471614177::1777114963::1777115195::1::::<><><>0<>0<>f843259eb9dfb68db2dbff1bdcbf7694<>res://.godot/imported/sprite_23.png-033c95834eb0ba685accf3bb89685ab6.ctex::
-::res://Objects/Player/::1777114963
+::res://Objects/Player/::1777117070
 player.tscn::PackedScene::9168167028357436030::1777114963::0::1::::<><><>0<>0<><>::uid://bs5j25fhamkc4::::res://Scripts/player.gd<>uid://xfh5xgx2q0j5::::res://Objects/Laser/laser_blue.tscn<>uid://dn4nfuv6x55fl::::res://Objects/Player/Sprite/Player_1.png
-::res://Objects/Player/Sprite/::1777114963
+::res://Objects/Player/Sprite/::1777207091
 Logo.png::CompressedTexture2D::8003056204406072728::1777114963::1777115195::1::::<><><>0<>0<>0f87e83a10b7dd3e94968dbb386083a7<>res://.godot/imported/Logo.png-814265627f0477d1afb297749f2a395b.ctex::
+pixil-frame-0.png::CompressedTexture2D::38481106771623242::1777207091::1777207092::1::::<><><>0<>0<>a9a3effc38bf4aae7f7d887c8d7ecfa4<>res://.godot/imported/pixil-frame-0.png-a675c663716039378276beb01970fe49.ctex::
 Player_1.png::CompressedTexture2D::8132383307465289645::1777114963::1777115195::1::::<><><>0<>0<>62e6e66eb94424778feb3217627947f2<>res://.godot/imported/Player_1.png-10a3ea2a1f14ce294c2295d4f8794c31.ctex::
 Player_2.png::CompressedTexture2D::6501525253893221125::1777114963::1777115195::1::::<><><>0<>0<>a99ecf42c1503193b11eaa7926dba5bc<>res://.godot/imported/Player_2.png-92f32ba7056adb74938de1f0b36a4a61.ctex::
 Player_3.png::CompressedTexture2D::3174799047885082893::1777114963::1777115195::1::::<><><>0<>0<>ad42698dec33c37b71d74de63b23875f<>res://.godot/imported/Player_3.png-1090a8a9941a8c50a2cb903709eb6033.ctex::
@@ -56,7 +57,7 @@ Spaceship_11.png::CompressedTexture2D::2701485860686601063::1777114963::17771151
 ::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/::1777114963
 License.txt::TextFile::-1::1777114963::0::1::::<><><>0<>0<><>::
 ::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/::1777114963
-::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Blue Nebula/::1777114963
+::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Blue Nebula/::1777115195
 Blue_Nebula_01-1024x1024.png::CompressedTexture2D::1688432609030780768::1777114963::1777115195::1::::<><><>0<>0<>1279e054dbd35b947d982453110cdbaf<>res://.godot/imported/Blue_Nebula_01-1024x1024.png-f52f377e81d1e6a835871f7c44756274.ctex::
 Blue_Nebula_02-1024x1024.png::CompressedTexture2D::4458927335983008916::1777114963::1777115195::1::::<><><>0<>0<>03b7515a4e216c7833b6931bdfed178e<>res://.godot/imported/Blue_Nebula_02-1024x1024.png-6a873df3c205c4e67fefa0855900cea0.ctex::
 Blue_Nebula_03-1024x1024.png::CompressedTexture2D::6895248953844805081::1777114963::1777115195::1::::<><><>0<>0<>631530856e9acb9b5d0b8fcfcb7aa2ce<>res://.godot/imported/Blue_Nebula_03-1024x1024.png-b2e5967e8bc920ef322565fd4d59fe0a.ctex::
@@ -65,7 +66,7 @@ Blue_Nebula_05-1024x1024.png::CompressedTexture2D::1396014357023120291::17771149
 Blue_Nebula_06-1024x1024.png::CompressedTexture2D::5919554379718226093::1777114963::1777115195::1::::<><><>0<>0<>2fffcbbe429d9d1cebb879ce94c10ecb<>res://.godot/imported/Blue_Nebula_06-1024x1024.png-1dd0ed1941f896a7088ce5bf2fe970ec.ctex::
 Blue_Nebula_07-1024x1024.png::CompressedTexture2D::7972996485583294284::1777114963::1777115195::1::::<><><>0<>0<>ae43e26f78bca468a0bf2512a5b6b514<>res://.godot/imported/Blue_Nebula_07-1024x1024.png-d2f2be0ed773ac357a4bcddea1dad577.ctex::
 Blue_Nebula_08-1024x1024.png::CompressedTexture2D::3124341134192991244::1777114963::1777115195::1::::<><><>0<>0<>2768f8a3ab282c615bf4fad55ef03072<>res://.godot/imported/Blue_Nebula_08-1024x1024.png-42d74a3305d63e663e50039f0753e5ef.ctex::
-::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Green Nebula/::1777114963
+::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Green Nebula/::1777115195
 Green_Nebula_01-1024x1024.png::CompressedTexture2D::7078393366926989859::1777114963::1777115195::1::::<><><>0<>0<>a2aad96aa932c5d9aa6fe7bb01a08687<>res://.godot/imported/Green_Nebula_01-1024x1024.png-e0bd11598e72577fec0d6df885a71937.ctex::
 Green_Nebula_02-1024x1024.png::CompressedTexture2D::3193538430079590577::1777114963::1777115195::1::::<><><>0<>0<>eb67a516317b3ee0632b956fe2b92e77<>res://.godot/imported/Green_Nebula_02-1024x1024.png-ebca523f9f3d0b4407d2c713275246d1.ctex::
 Green_Nebula_03-1024x1024.png::CompressedTexture2D::8614728217051580950::1777114963::1777115195::1::::<><><>0<>0<>bea87a07b87c9ac7375249ba18d01fbd<>res://.godot/imported/Green_Nebula_03-1024x1024.png-afe6383e0dbdf0657f70f94534e67213.ctex::
@@ -74,7 +75,7 @@ Green_Nebula_05-1024x1024.png::CompressedTexture2D::8858205687972960690::1777114
 Green_Nebula_06-1024x1024.png::CompressedTexture2D::4575683096221107092::1777114963::1777115195::1::::<><><>0<>0<>3f685354e8ae100852709b8cbd3c8ac9<>res://.godot/imported/Green_Nebula_06-1024x1024.png-21a5fae482e4e13061a665199924779a.ctex::
 Green_Nebula_07-1024x1024.png::CompressedTexture2D::6414161491631822743::1777114963::1777115195::1::::<><><>0<>0<>640a33b61a096bbdc59b4840a286b91e<>res://.godot/imported/Green_Nebula_07-1024x1024.png-bc05196781c54d2efa00596e944a8377.ctex::
 Green_Nebula_08-1024x1024.png::CompressedTexture2D::3377465645957845403::1777114963::1777115195::1::::<><><>0<>0<>542046a874f4f48f84088cbd1bdeddfb<>res://.godot/imported/Green_Nebula_08-1024x1024.png-099d29c12db8629f16a6b8417c4afcea.ctex::
-::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Purple Nebula/::1777114963
+::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Purple Nebula/::1777115195
 Purple_Nebula_01-1024x1024.png::CompressedTexture2D::8884793120497096238::1777114963::1777115195::1::::<><><>0<>0<>353e609897a1c9e544f8b5e11cb9aeca<>res://.godot/imported/Purple_Nebula_01-1024x1024.png-77aecd2a9843ba1d8cd1aaf3e66c1239.ctex::
 Purple_Nebula_02-1024x1024.png::CompressedTexture2D::4092445152460205453::1777114963::1777115195::1::::<><><>0<>0<>b86844a49815b8ad641fce8830be7023<>res://.godot/imported/Purple_Nebula_02-1024x1024.png-c29f958eae25e5e8275e80dd67313fbf.ctex::
 Purple_Nebula_03-1024x1024.png::CompressedTexture2D::7465659488297252246::1777114963::1777115195::1::::<><><>0<>0<>d753fcbbfdb36eb04b4419c87881e5c6<>res://.godot/imported/Purple_Nebula_03-1024x1024.png-b6f8dd575966765a9d5153c4ab1c0154.ctex::
@@ -83,7 +84,7 @@ Purple_Nebula_05-1024x1024.png::CompressedTexture2D::6354983928814972993::177711
 Purple_Nebula_06-1024x1024.png::CompressedTexture2D::5997654209450210909::1777114963::1777115195::1::::<><><>0<>0<>b9c7bf40e0b1630420ca851be10cf60b<>res://.godot/imported/Purple_Nebula_06-1024x1024.png-228ff0278b3bd2803f1fc07b190d7180.ctex::
 Purple_Nebula_07-1024x1024.png::CompressedTexture2D::5729329633683926256::1777114963::1777115195::1::::<><><>0<>0<>b9a18ae7e4539de7aaf2276ee2c663ed<>res://.godot/imported/Purple_Nebula_07-1024x1024.png-2b9e919258f8020b298c7cc35cdf3260.ctex::
 Purple_Nebula_08-1024x1024.png::CompressedTexture2D::1784807003171240919::1777114963::1777115195::1::::<><><>0<>0<>e1a0a5ffbed6462dd55860b2bfaa7a6e<>res://.godot/imported/Purple_Nebula_08-1024x1024.png-15c107512e13ca1607a3e49f07eaa7e3.ctex::
-::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Starfields/::1777114963
+::res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Starfields/::1777115195
 Starfield_01-1024x1024.png::CompressedTexture2D::1735233344343595119::1777114963::1777115195::1::::<><><>0<>0<>aac82aaf52520da73cbe9b1d8c7be352<>res://.godot/imported/Starfield_01-1024x1024.png-5965193808c300fd166afdfbbab84798.ctex::
 Starfield_02-1024x1024.png::CompressedTexture2D::7050359338454809219::1777114963::1777115195::1::::<><><>0<>0<>58ff4f15609050328b7285af51a26f93<>res://.godot/imported/Starfield_02-1024x1024.png-9d1b7c8ce071a85681af300c33f514ff.ctex::
 Starfield_03-1024x1024.png::CompressedTexture2D::3293129543925524785::1777114963::1777115195::1::::<><><>0<>0<>fcb1f19a140df5c58be90a6a56b2271d<>res://.godot/imported/Starfield_03-1024x1024.png-96a0080e8e59ffcad2cce4552e071493.ctex::
@@ -92,12 +93,12 @@ Starfield_05-1024x1024.png::CompressedTexture2D::3459421489139633635::1777114963
 Starfield_06-1024x1024.png::CompressedTexture2D::7276461885314694723::1777114963::1777115195::1::::<><><>0<>0<>df21e554d8c41be4c817e8189494833a<>res://.godot/imported/Starfield_06-1024x1024.png-cafecb58404212bceb90b0d232e5a42a.ctex::
 Starfield_07-1024x1024.png::CompressedTexture2D::1175987381287058189::1777114963::1777115195::1::::<><><>0<>0<>b61a9da06669d22fd118f23a421090f0<>res://.godot/imported/Starfield_07-1024x1024.png-16e18d0c1bc820d16ee368b95d762893.ctex::
 Starfield_08-1024x1024.png::CompressedTexture2D::804443808252055804::1777114963::1777115195::1::::<><><>0<>0<>c69c22ba34236d91ef5d0805cc25bc68<>res://.godot/imported/Starfield_08-1024x1024.png-57ca6b985e4c5cca96d63b5a8c74500b.ctex::
-::res://Scene/::1777114963
-GAME_SCENE.tscn::PackedScene::5596809812706624959::1777114963::0::1::::<><><>0<>0<><>::uid://d0pmapk15ynxe::::res://Scripts/main_scene.gd<>uid://5iwvokiihpu8::::res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd<>uid://dxptp6n6spu4f::::res://Objects/Astroids/object_spawner.tscn<>uid://djceopgp7sq1k::::res://Objects/Laser/LaserHandler.tscn
+::res://Scene/::1777117862
+GAME_SCENE.tscn::PackedScene::5596809812706624959::1777117862::0::1::::<><><>0<>0<><>::uid://d0pmapk15ynxe::::res://Scripts/main_scene.gd<>uid://5iwvokiihpu8::::res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd<>uid://dxptp6n6spu4f::::res://Objects/Astroids/object_spawner.tscn<>uid://djceopgp7sq1k::::res://Objects/Laser/LaserHandler.tscn
 MENU_SCENE.tscn::PackedScene::1344019239499301219::1777114963::0::1::::<><><>0<>0<><>::uid://bhvemftu4etcv::::res://Scripts/Low_lvl_networking/low_lvl_ui.gd
 WAITING_ROOM_SCENE.tscn::PackedScene::4005538913634165147::1777114963::0::1::::<><><>0<>0<><>::uid://kcwtnluk80yv::::res://Scripts/lobby/waiting_room.gd
-::res://Scripts/::1777114963
-laser.gd::GDScript::7556496902196807944::1777114963::0::1::::<>Area2D<><>0<>0<><>::
+::res://Scripts/::1777117337
+laser.gd::GDScript::7556496902196807944::1777117337::0::1::::<>Area2D<><>0<>0<><>::
 main_scene.gd::GDScript::8945678216774873510::1777114963::0::1::::<>Node2D<><>0<>0<><>::
 object_spawner.gd::GDScript::6223259542421827667::1777114963::0::1::::ObjectSpawner<>Node2D<><>0<>0<><>::
 player.gd::GDScript::3712347454912865289::1777114963::0::1::::<>CharacterBody2D<><>0<>0<><>::
@@ -108,11 +109,11 @@ lobby_info.gd::GDScript::1351263044818926919::1777114963::0::1::::LobbyInfo<>Pac
 lobby_state.gd::GDScript::1853144994181374615::1777114963::0::1::::LobbyState<>PacketInfo<><>0<>0<><>::
 player_left.gd::GDScript::3898053018124575371::1777114963::0::1::::PlayerLeft<>PacketInfo<><>0<>0<><>::
 waiting_room.gd::GDScript::707387596533297681::1777114963::0::1::::<>Control<><>0<>0<><>::
-::res://Scripts/Low_lvl_networking/::1777114963
+::res://Scripts/Low_lvl_networking/::1777117454
 client_network_globales.gd::GDScript::6641893371748742111::1777114963::0::1::::<>Node<><>0<>0<><>::
 laser_spawner_handler.gd::GDScript::5149756229169227341::1777114963::0::1::::<>Node<><>0<>0<><>::
 low_lvl_network_handler.gd::GDScript::9056716798398950430::1777114963::0::1::::<>Node<><>0<>0<><>::
-low_lvl_player_spawner.gd::GDScript::2123554357835728189::1777114963::0::1::::<>Node<><>0<>0<><>::
+low_lvl_player_spawner.gd::GDScript::2123554357835728189::1777117454::0::1::::<>Node<><>0<>0<><>::
 low_lvl_ui.gd::GDScript::2921359112408183765::1777114963::0::1::::MainMenuUI<>Control<><>0<>0<><>::
 server_network_globals.gd::GDScript::3216071380179048201::1777114963::0::1::::<>Node<><>0<>0<><>::
 ::res://Scripts/Low_lvl_networking/packet_ifo/::1777114963

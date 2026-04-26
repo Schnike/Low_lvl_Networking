@@ -2,17 +2,26 @@ extends Node
 
 const LOW_LEVEL_NETWORK_PLAYER = preload("res://Objects/Player/player.tscn")
 ## Mindestabstand zwischen Spawn-Punkten
-const MIN_DISTANCE   := 150.0
+const MIN_DISTANCE   := 200.0
 ## Radius der Overlap-Prüfung (sollte MIN_DISTANCE / 2 sein)
 const CHECK_RADIUS   := 75.0
 ## Abstand zum Bildschirmrand
 const SPAWN_MARGIN   := 120.0
 ## Maximale Versuche bevor Fallback genutzt wird
 const MAX_ATTEMPTS   := 30
- 
+
+var player_colors: Array=[]
 ## Bereits belegte Spawn-Positionen in dieser Session
 var _used_positions: Array[Vector2] = []
-
+const PLAYER_COLORS := [
+	Color.CYAN,
+	Color.RED,
+	Color.GREEN,
+	Color.YELLOW,
+	Color.BLUE_VIOLET,
+	Color.ORANGE,
+	Color.CADET_BLUE
+]
 func _ready() -> void:
 	if LowLvlNetworkHandler.is_server:
 		for peer_id in ServerNetworkGlobals.peer_ids:
@@ -31,6 +40,7 @@ func spawn_player(id: int) -> void:
 	var player = LOW_LEVEL_NETWORK_PLAYER.instantiate()
 	player.owner_id = id
 	player.name = str(id)
+	player.modulate = _color_for_id(id)
 	add_child(player)
 	var is_local: bool = (LowLvlNetworkHandler.is_server and id == 0) \
 						 or (not LowLvlNetworkHandler.is_server and id == ClientNetworkGlobales.id)
@@ -52,7 +62,6 @@ func _find_spawn_position() -> Vector2:
 	circle.radius  = CHECK_RADIUS
 	col.shape      = circle
 	check_area.add_child(col)
-	# Kollisionsmaske so setzen dass Asteroiden erkannt werden
 	check_area.collision_mask = 3
 	add_child(check_area)
  
@@ -99,3 +108,6 @@ func _too_close_to_used(candidate: Vector2) -> bool:
 		if candidate.distance_to(used) < MIN_DISTANCE:
 			return true
 	return false
+
+func _color_for_id(id: int) -> Color:
+	return PLAYER_COLORS[id % PLAYER_COLORS.size()]

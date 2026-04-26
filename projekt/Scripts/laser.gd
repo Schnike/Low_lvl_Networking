@@ -32,6 +32,8 @@ func _physics_process(delta: float) -> void:
 		global_position.x = screen_size.x
 	elif global_position.x > screen_size.x:
 		global_position.x = 0
+	if self.has_overlapping_bodies():
+		queue_free()
 	
 	if LowLvlNetworkHandler.is_server:
 		LaserPosition.create(owner_id, global_position, global_rotation).broadcast(LowLvlNetworkHandler.connection)	

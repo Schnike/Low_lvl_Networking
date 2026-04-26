@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dxptp6n6spu4f" path="res://Objects/Astroids/object_spawner.tscn" id="5_rkt1k"]
 [ext_resource type="PackedScene" uid="uid://djceopgp7sq1k" path="res://Objects/Laser/LaserHandler.tscn" id="5_yf03s"]
 
+[sub_resource type="Environment" id="Environment_es5dw"]
+
 [node name="Game" type="Node2D" unique_id=452946630]
 script = ExtResource("1_es5dw")
 
@@ -15,3 +17,6 @@ script = ExtResource("4_xaisd")
 [node name="ObjectSpawner" parent="." unique_id=1102732283 instance=ExtResource("5_rkt1k")]
 
 [node name="LaserHandler" parent="." unique_id=1974505516 instance=ExtResource("5_yf03s")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=933315226]
+environment = SubResource("Environment_es5dw")

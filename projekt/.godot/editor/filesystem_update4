@@ -1,5 +1,2 @@
-res://Objects/Player/player_spawn_area.tscn
-res://Scene/GAME_SCENE.tscn
+res://Objects/Player/player.tscn
 res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd
-res://Objects/Astroids/object_spawner.tscn
-res://Objects/Astroids/Astroid_s_3.tscn
