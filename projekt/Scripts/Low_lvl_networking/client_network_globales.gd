@@ -5,13 +5,15 @@ signal handle_remote_id_assignment(remote_id: int)
 signal handle_player_position(player_position: PlayerPosition)
 signal handle_laser_position(laser_position: LaserPosition)
 signal laser_spawn_received(spawn: LaserSpawn)
- 
+signal player_died(peer_id: int)
+signal game_over(winner_name: String) 
 # Lobby-Signale
 signal player_joined_lobby(peer_id: int, player_name: String)
 signal player_left_lobby(peer_id: int)
 signal lobby_state_received(players: Dictionary)
 signal game_start_received()
- 
+
+
 var id: int = -1
 var remote_ids: Array[int]
 var lobby_players: Dictionary = {}
@@ -49,6 +51,13 @@ func on_client_packet(data: PackedByteArray) -> void:
 			_handle_player_left(data)
 		PacketInfo.PACKET_TYPE.GAME_START:
 			game_start_received.emit()
+		PacketInfo.PACKET_TYPE.PLAYER_DEATH:
+			var death := PlayerDeath.create_from_data(data)
+			player_died.emit(death.id)
+		PacketInfo.PACKET_TYPE.GAME_OVER:
+			var go := GameOver.create_from_data(data)
+			var winner_name: String = lobby_players.get(go.winner_id, "Unbekannt")
+			game_over.emit(winner_name)
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
 			

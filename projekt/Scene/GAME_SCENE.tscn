@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://dgtnu0shxffjj" path="res://Scripts/Shader/sky.tres" id="5_xaisd"]
 [ext_resource type="PackedScene" uid="uid://djceopgp7sq1k" path="res://Objects/Laser/LaserHandler.tscn" id="5_yf03s"]
 [ext_resource type="Texture2D" uid="uid://ce66mw4yraflp" path="res://icon.svg" id="6_rkt1k"]
+[ext_resource type="Script" uid="uid://bfleopctjlvlk" path="res://Scripts/win_screen.gd" id="7_xaisd"]
 
 [node name="Game" type="Node2D" unique_id=452946630]
 script = ExtResource("1_es5dw")
@@ -24,3 +25,33 @@ material = ExtResource("5_xaisd")
 offset_right = 1923.0
 offset_bottom = 1087.0
 texture = ExtResource("6_rkt1k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=683218565]
+script = ExtResource("7_xaisd")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1307650279]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -316.5
+offset_top = -38.5
+offset_right = 316.5
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=208400181]
+layout_mode = 2
+
+[node name="winner_label" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1270817463]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="back_button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1149803570]
+layout_mode = 2
+text = "Back to Lobby"
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/back_button" to="CanvasLayer" method="_on_back_button_pressed"]

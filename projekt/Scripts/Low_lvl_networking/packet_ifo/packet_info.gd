@@ -7,9 +7,12 @@ enum PACKET_TYPE{
 	LOBBY_STATE     = 2,  # Server → Client: alle aktuellen Spieler
 	PLAYER_LEFT     = 3,  # Server → alle:  wer hat die Lobby verlassen
 	GAME_START      = 4,  # Server → alle:  Spiel startet
+	GAME_OVER      = 5,
 	LASER_SPAWN = 8,
 	LASER_POSITION = 9,
 	PLAYER_POSITION = 10, 
+	PLAYER_DEATH = 11,
+	PLAYERS_STATE = 12,
 }
 
 var packet_type: PACKET_TYPE

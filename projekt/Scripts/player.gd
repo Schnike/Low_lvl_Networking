@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var rotation_speed := 250.0
 @export var firerate := 0.2
 @onready var muzzle = $Muzzle
+@onready var collider = $Area2D
 @export var laser_scene: PackedScene
 var is_authority: bool:
 	get: 
@@ -15,7 +16,7 @@ var is_authority: bool:
 
 var owner_id: int
 var shoot_cd = false
-
+var _is_dead  := false
 
 func _enter_tree() -> void:
 	ServerNetworkGlobals.handle_player_position.connect(server_handle_player_position)
@@ -50,6 +51,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	if !_is_dead:
+		_check_death()
+		
 	var screen_size = get_viewport_rect().size
 	if global_position.y < 0:
 		global_position.y = screen_size.y
@@ -89,3 +93,19 @@ func client_handle_player_position(player_position: PlayerPosition) -> void:
 	if is_authority || owner_id != player_position.id: return
 	global_rotation = player_position.rotation
 	global_position = player_position.position
+
+func _report_death(victim_id: int) -> void:
+	_is_dead = true   # kein weiterer Aufruf bis dieser Node entfernt wird
+	print("Player ",victim_id," died")
+	if LowLvlNetworkHandler.is_server:
+		ServerNetworkGlobals.report_player_death(victim_id)
+	else:
+		PlayerDeath.create(victim_id).send(LowLvlNetworkHandler.server_peer)
+
+func _check_death() -> void:
+	# Laser sind Area2D → has_overlapping_areas()
+	for area in collider.get_overlapping_areas():
+		if "owner_id" in area and area.owner_id != owner_id:
+			# Fremder Laser trifft uns
+			_report_death(owner_id)
+			return

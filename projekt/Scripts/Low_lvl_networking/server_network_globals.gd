@@ -6,10 +6,13 @@ signal handle_player_position(peer_id: int, player_position: PlayerPosition)
 signal player_joined_lobby(peer_id: int, player_name: String)
 signal player_left_lobby(peer_id: int)
 signal game_started(map_seed: int)
+signal player_died(peer_id: int)         
+signal game_over(winner_name: String)
 
 var peer_ids: Array[int]
 var lobby_players: Dictionary = {}
 var map_seed: int = 0
+var _alive_players: Dictionary = {}  # peer_id → true
  
 func _ready() -> void:
 	LowLvlNetworkHandler.on_peer_connected.connect(on_peer_connected)
@@ -40,7 +43,10 @@ func one_server_packet(peer_id: int, data: PackedByteArray) -> void:
 			_handle_laser_spawn(peer_id, data)
 		PacketInfo.PACKET_TYPE.LOBBY_INFO:
 			_handle_lobby_info(peer_id, data)
-		
+		PacketInfo.PACKET_TYPE.PLAYER_DEATH:
+			# Client meldet, wen er getroffen hat
+			var death := PlayerDeath.create_from_data(data)
+			report_player_death(death.id)
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
 func _handle_laser_spawn(peer_id: int, data: PackedByteArray) -> void:
@@ -75,7 +81,34 @@ func start_game() -> void:
 	if not LowLvlNetworkHandler.is_server:
 		push_error("Nur der Server kann das Spiel starten!")
 		return
+	_alive_players.clear()
+	for pid in lobby_players:
+		_alive_players[pid] = true
 	var gs := GameStart.create()
 	map_seed = gs.map_seed
 	gs.broadcast(LowLvlNetworkHandler.connection)
 	game_started.emit(map_seed)
+
+# ── Tod & Sieg ─────────────────────────────────────────────────────────────
+ 
+## Wird aufgerufen vom Server selbst (laser.gd) ODER über ein PLAYER_DEATH-Paket.
+func report_player_death(victim_id: int) -> void:
+	if not _alive_players.has(victim_id):
+		return  # Doppelt-Tod ignorieren
+ 
+	_alive_players.erase(victim_id)
+ 
+	# Allen Clients den Tod melden
+	PlayerDeath.create(victim_id).broadcast(LowLvlNetworkHandler.connection)
+	player_died.emit(victim_id)  # lokal für Server-UI / Spawner
+ 
+	# Sieger prüfen
+	if _alive_players.size() == 1:
+		var winner_id: int = _alive_players.keys()[0]
+		var winner_name: String = lobby_players.get(winner_id, "Unbekannt")
+		GameOver.create(winner_id).broadcast(LowLvlNetworkHandler.connection)
+		game_over.emit(winner_name)
+	elif _alive_players.is_empty():
+		# Unentschieden – kein Sieger
+		GameOver.create(-1).broadcast(LowLvlNetworkHandler.connection)
+		game_over.emit("Niemand")

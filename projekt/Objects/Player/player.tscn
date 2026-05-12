@@ -9,20 +9,29 @@ radius = 95.0
 height = 398.0
 
 [node name="Player" type="CharacterBody2D" unique_id=173518233]
-collision_layer = 2
+collision_layer = 10
 collision_mask = 13
 script = ExtResource("1_yw17q")
 laser_scene = ExtResource("2_l2ya6")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001116472]
-position = Vector2(0, -2.755)
-scale = Vector2(0.2115036, 0.2113431)
-texture = ExtResource("3_l2ya6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797824101]
 position = Vector2(0, -2)
 scale = Vector2(0.05699908, -0.055)
 shape = SubResource("CapsuleShape2D_yw17q")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001116472]
+position = Vector2(0, -2.755)
+scale = Vector2(0.2115036, 0.2113431)
+texture = ExtResource("3_l2ya6")
+
 [node name="Muzzle" type="Node2D" parent="." unique_id=533465323]
 position = Vector2(0, -16)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=946423457]
+collision_layer = 10
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1481182660]
+position = Vector2(0, -2)
+scale = Vector2(0.05699908, -0.055)
+shape = SubResource("CapsuleShape2D_yw17q")
