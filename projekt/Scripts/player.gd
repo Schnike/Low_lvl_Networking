@@ -17,6 +17,7 @@ var is_authority: bool:
 var owner_id: int
 var shoot_cd = false
 var _is_dead  := false
+var _laser_counter: int = 0
 
 func _enter_tree() -> void:
 	ServerNetworkGlobals.handle_player_position.connect(server_handle_player_position)

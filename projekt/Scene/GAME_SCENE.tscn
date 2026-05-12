@@ -6,7 +6,7 @@
 [ext_resource type="Material" uid="uid://dgtnu0shxffjj" path="res://Scripts/Shader/sky.tres" id="5_xaisd"]
 [ext_resource type="PackedScene" uid="uid://djceopgp7sq1k" path="res://Objects/Laser/LaserHandler.tscn" id="5_yf03s"]
 [ext_resource type="Texture2D" uid="uid://ce66mw4yraflp" path="res://icon.svg" id="6_rkt1k"]
-[ext_resource type="Script" uid="uid://bfleopctjlvlk" path="res://Scripts/win_screen.gd" id="7_xaisd"]
+[ext_resource type="Script" path="res://Scripts/win_screen.gd" id="7_xaisd"]
 
 [node name="Game" type="Node2D" unique_id=452946630]
 script = ExtResource("1_es5dw")

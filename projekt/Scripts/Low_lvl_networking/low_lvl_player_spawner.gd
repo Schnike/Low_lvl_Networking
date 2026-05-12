@@ -23,6 +23,8 @@ const PLAYER_COLORS := [
 	Color.CADET_BLUE
 ]
 func _ready() -> void:
+	ServerNetworkGlobals.player_died.connect(_on_player_died)
+	ClientNetworkGlobales.player_died.connect(_on_player_died)
 	if LowLvlNetworkHandler.is_server:
 		for peer_id in ServerNetworkGlobals.peer_ids:
 			spawn_player(peer_id)
@@ -111,3 +113,9 @@ func _too_close_to_used(candidate: Vector2) -> bool:
 
 func _color_for_id(id: int) -> Color:
 	return PLAYER_COLORS[id % PLAYER_COLORS.size()]
+
+func _on_player_died(peer_id: int) -> void:
+	# Spieler-Node aus der Szene entfernen
+	var player := get_node_or_null(str(peer_id))
+	if player:
+		player.queue_free()

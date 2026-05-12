@@ -32,17 +32,26 @@ func _physics_process(delta: float) -> void:
 		global_position.x = screen_size.x
 	elif global_position.x > screen_size.x:
 		global_position.x = 0
+	
 	if self.has_overlapping_bodies():
+		_broadcast_destroy()
 		queue_free()
+		return
 	
 	if LowLvlNetworkHandler.is_server:
 		LaserPosition.create(owner_id, global_position, global_rotation).broadcast(LowLvlNetworkHandler.connection)	
 	else:
 		LaserPosition.create(owner_id, global_position, global_rotation).send(LowLvlNetworkHandler.server_peer)
 
-
+func _broadcast_destroy() -> void:
+	if LowLvlNetworkHandler.is_server:
+		LaserDestroy.create(owner_id).broadcast(LowLvlNetworkHandler.connection)
+	else:
+		LaserDestroy.create(owner_id).send(LowLvlNetworkHandler.server_peer)
 
 func _on_timer_timeout() -> void:
+	if is_authority:
+		_broadcast_destroy()
 	queue_free()
 
 func server_handle_laser_position(peer_id: int, laser_position: LaserPosition) -> void:

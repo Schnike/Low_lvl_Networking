@@ -4,6 +4,7 @@ var owner_id: int
 var position: Vector2
 var rotation: float
 
+
 static func create(owner_id: int, position: Vector2, rotation: float) -> LaserSpawn:
 	var info := LaserSpawn.new()
 	info.packet_type = PACKET_TYPE.LASER_SPAWN
