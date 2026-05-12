@@ -1,5 +1,7 @@
 extends Node
 
+signal laser_destroy_received(owner_id: int, laser_id: int)
+
 @export var laser_scene: PackedScene
 @onready var laser_handler = self
 var _remote_lasers: Dictionary = {}
@@ -26,18 +28,18 @@ func _on_laser_spawn_server(spawn: LaserSpawn) -> void:
 	_spawn_laser(spawn)
 
 func _spawn_laser(spawn: LaserSpawn) -> void:
-	_destroy_remote_laser(spawn.owner_id)
 	var l = laser_scene.instantiate()
 	l.owner_id = spawn.owner_id
+	l.laser_id = spawn.laser_id
 	l.global_position = spawn.position
 	l.rotation = spawn.rotation
 	laser_handler.add_child(l)
-	_remote_lasers[spawn.owner_id] = l
+	_remote_lasers[spawn.laser_id] = l
 
-func _destroy_remote_laser(owner_id: int) -> void:
-	if not _remote_lasers.has(owner_id):
+func _destroy_remote_laser(laser_id: int) -> void:
+	if not _remote_lasers.has(laser_id):
 		return
-	var laser = _remote_lasers[owner_id]
-	_remote_lasers.erase(owner_id)
+	var laser = _remote_lasers[laser_id]
+	_remote_lasers.erase(laser_id)
 	if is_instance_valid(laser):
 		laser.queue_free()

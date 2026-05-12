@@ -2,7 +2,7 @@ extends Node
 
 signal handle_laser_position(peer_id: int, laser_position: LaserPosition)
 signal laser_spawn_received(spawn: LaserSpawn)
-signal laser_destroy_received(owner_id: int)
+signal laser_destroy_received(laser_id: int)
 signal handle_player_position(peer_id: int, player_position: PlayerPosition)
 signal player_joined_lobby(peer_id: int, player_name: String)
 signal player_left_lobby(peer_id: int)
@@ -57,8 +57,8 @@ func _handle_laser_spawn(peer_id: int, data: PackedByteArray) -> void:
 	laser_spawn_received.emit(LaserSpawn.create_from_data(data))
 func _handle_laser_destroy(data: PackedByteArray) -> void:
 	var ld := LaserDestroy.create_from_data(data)
-	LaserDestroy.create(ld.owner_id).broadcast(LowLvlNetworkHandler.connection)
-	laser_destroy_received.emit(ld.owner_id)
+	LaserDestroy.create(ld.owner_id, ld.laser_id).broadcast(LowLvlNetworkHandler.connection)
+	laser_destroy_received.emit(ld.laser_id)
 # ── Lobby ──────────────────────────────────────────────────────────────────
  
 func _handle_lobby_info(peer_id: int, data: PackedByteArray) -> void:

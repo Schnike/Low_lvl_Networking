@@ -8,18 +8,11 @@ var is_authority: bool:
 			return owner_id == 0
 		return owner_id == ClientNetworkGlobales.id
 var owner_id: int
-func _enter_tree() -> void:
-	ServerNetworkGlobals.handle_laser_position.connect(server_handle_laser_position)
-	ClientNetworkGlobales.handle_laser_position.connect(client_handle_laser_position)
+var laser_id: int = 0
 
-func _exit_tree() -> void:
-	ServerNetworkGlobals.handle_laser_position.disconnect(server_handle_laser_position)
-	ClientNetworkGlobales.handle_laser_position.disconnect(client_handle_laser_position)
+
 
 func _physics_process(delta: float) -> void:
-	
-	if !is_authority: return
-	
 	global_position += movment_vector.rotated(rotation) * speed * delta
 	
 	var screen_size = get_viewport_rect().size
@@ -45,9 +38,9 @@ func _physics_process(delta: float) -> void:
 
 func _broadcast_destroy() -> void:
 	if LowLvlNetworkHandler.is_server:
-		LaserDestroy.create(owner_id).broadcast(LowLvlNetworkHandler.connection)
+		LaserDestroy.create(owner_id, laser_id).broadcast(LowLvlNetworkHandler.connection)
 	else:
-		LaserDestroy.create(owner_id).send(LowLvlNetworkHandler.server_peer)
+		LaserDestroy.create(owner_id, laser_id).send(LowLvlNetworkHandler.server_peer)
 
 func _on_timer_timeout() -> void:
 	if is_authority:

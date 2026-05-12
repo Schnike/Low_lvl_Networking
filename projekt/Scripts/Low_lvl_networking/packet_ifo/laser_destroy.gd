@@ -1,8 +1,9 @@
 class_name LaserDestroy extends PacketInfo
  
 var owner_id: int
+var laser_id: int
  
-static func create(owner_id: int) -> LaserDestroy:
+static func create(owner_id: int, laser_id: int) -> LaserDestroy:
 	var info := LaserDestroy.new()
 	info.packet_type = PACKET_TYPE.LASER_DESTROY
 	info.flag = ENetPacketPeer.FLAG_RELIABLE
@@ -16,11 +17,13 @@ static func create_from_data(data: PackedByteArray) -> LaserDestroy:
  
 func encode() -> PackedByteArray:
 	var data := super.encode()
-	data.resize(2)
+	data.resize(3)
 	data.encode_u8(1, owner_id)
+	data.encode_u8(2, laser_id)   # NEU
 	return data
  
 func decode(data: PackedByteArray) -> void:
 	super.decode(data)
 	owner_id = data.decode_u8(1)
+	laser_id = data.decode_u8(2)
  

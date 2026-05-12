@@ -5,7 +5,7 @@ signal handle_remote_id_assignment(remote_id: int)
 signal handle_player_position(player_position: PlayerPosition)
 signal handle_laser_position(laser_position: LaserPosition)
 signal laser_spawn_received(spawn: LaserSpawn)
-signal laser_destroy_received(owner_id: int)
+signal laser_destroy_received(laser_id: int)
 signal player_died(peer_id: int)
 signal game_over(winner_name: String) 
 # Lobby-Signale
@@ -43,7 +43,7 @@ func on_client_packet(data: PackedByteArray) -> void:
 			laser_spawn_received.emit(LaserSpawn.create_from_data(data))
 		PacketInfo.PACKET_TYPE.LASER_DESTROY:
 			var ld := LaserDestroy.create_from_data(data)
-			laser_destroy_received.emit(ld.owner_id)
+			laser_destroy_received.emit(ld.laser_id)
 		PacketInfo.PACKET_TYPE.GAME_START:
 			var gs := GameStart.create_from_data(data)
 			game_start_received.emit(gs.map_seed)

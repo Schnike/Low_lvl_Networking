@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Projekt"
+config/name="Low_lvl_Networking"
 run/main_scene="uid://tfb2hnjrqmu2"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"

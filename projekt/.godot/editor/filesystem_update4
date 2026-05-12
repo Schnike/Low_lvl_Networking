@@ -1,13 +1,10 @@
-res://Objects/Player/player.tscn
+res://Scene/GAME_SCENE.tscn
 res://Scripts/Shader/sky.tres
 res://Scripts/Shader/sky.gdshader
-res://Scripts/Low_lvl_networking/low_lvl_player_spawner.gd
+res://Scripts/Low_lvl_networking/packet_ifo/laser_spawn.gd
 res://Scripts/Low_lvl_networking/packet_ifo/laser_destroy.gd
-res://Scripts/Low_lvl_networking/packet_ifo/packet_info.gd
 res://Scripts/laser.gd
+res://Scripts/Low_lvl_networking/laser_spawner_handler.gd
 res://Scripts/Low_lvl_networking/server_network_globals.gd
 res://Scripts/Low_lvl_networking/client_network_globales.gd
-res://Scripts/Low_lvl_networking/laser_spawner_handler.gd
-res://Scene/GAME_SCENE.tscn
-res://Scripts/Low_lvl_networking/packet_ifo/laser_spawn.gd
 res://Scripts/player.gd

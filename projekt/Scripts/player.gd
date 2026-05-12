@@ -71,13 +71,15 @@ func _physics_process(delta: float) -> void:
 		PlayerPosition.create(owner_id, global_position, global_rotation).send(LowLvlNetworkHandler.server_peer)
 		
 func shoot_laser():
+	_laser_counter = (_laser_counter + 1) % 256
 	var l = laser_scene.instantiate()
 	l.owner_id = owner_id
+	l.laser_id = _laser_counter
 	l.global_position = muzzle.global_position
 	l.rotation = rotation
 	get_tree().current_scene.get_node("LaserHandler").add_child(l)
 	# Spawn-Paket senden damit Remote-Spieler den Laser auch sehen
-	var spawn := LaserSpawn.create(owner_id, l.global_position, l.rotation)
+	var spawn := LaserSpawn.create(owner_id, _laser_counter, l.global_position, l.rotation)
 	if LowLvlNetworkHandler.is_server:
 		spawn.broadcast(LowLvlNetworkHandler.connection)
 	else:
