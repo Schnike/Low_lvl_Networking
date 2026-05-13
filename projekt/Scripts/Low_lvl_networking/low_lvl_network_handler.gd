@@ -21,6 +21,20 @@ var server_peer: ENetPacketPeer
 var connection: ENetConnection
 var is_server: bool = false
 
+var local_ip: String
+var _http: HTTPRequest
+
+func _ready() -> void:
+	_http = HTTPRequest.new()
+	add_child(_http)
+	_http.request_completed.connect(_on_ip_fetched)
+	_http.request("https://api.ipify.org")
+
+func _on_ip_fetched(result, response_code, headers, body: PackedByteArray) -> void:
+	if response_code == 200:
+		local_ip = body.get_string_from_utf8()
+		print("Öffentliche IP: ", local_ip)
+
 func _process(delta: float) -> void:
 	if connection == null: return
 	handle_events()
@@ -61,15 +75,15 @@ func handle_events() -> void:
 		
 	
 
-func start_server(ip_address: String = "127.0.0.1", port: int = 42069) -> void:
+func start_server(ip_address: String = "0.0.0.0", port: int = 42069) -> void:
 	connection = ENetConnection.new()
 	var error: Error = connection.create_host_bound(ip_address, port)
 	if error:
 		print("Server starting failed: ", error_string(error))
 		connection = null
 		return
-	print("Server started")
-	is_server= true
+	print("Server started IP: ", ip_address)
+	is_server = true
 
 func peer_connected(peer: ENetPacketPeer) -> void:
 	var peer_id: int = available_peer_ids.pop_back()
@@ -93,7 +107,7 @@ func start_client(ip_address: String = "127.0.0.1", port: int = 42069) -> void:
 		print("Client starting failed: ", error_string(error))
 		connection = null
 		return
-	print("client started")
+	print("client started IP: ", ip_address)
 	server_peer = connection.connect_to_host(ip_address, port)
 
 func disconnected_to_client() -> void:

@@ -3,7 +3,6 @@ extends Node
 signal handle_local_id_assignment(local_id: int)
 signal handle_remote_id_assignment(remote_id: int)
 signal handle_player_position(player_position: PlayerPosition)
-signal handle_laser_position(laser_position: LaserPosition)
 signal laser_spawn_received(spawn: LaserSpawn)
 signal laser_destroy_received(laser_id: int)
 signal player_died(peer_id: int)
@@ -37,8 +36,6 @@ func on_client_packet(data: PackedByteArray) -> void:
 			manage_ids(IDAssignement.create_from_data(data))
 		PacketInfo.PACKET_TYPE.PLAYER_POSITION:
 			handle_player_position.emit(PlayerPosition.create_from_data(data))
-		PacketInfo.PACKET_TYPE.LASER_POSITION:
-			handle_laser_position.emit(LaserPosition.create_from_data(data))
 		PacketInfo.PACKET_TYPE.LASER_SPAWN:
 			laser_spawn_received.emit(LaserSpawn.create_from_data(data))
 		PacketInfo.PACKET_TYPE.LASER_DESTROY:

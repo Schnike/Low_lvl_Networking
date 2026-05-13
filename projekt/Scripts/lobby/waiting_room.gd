@@ -1,26 +1,19 @@
 extends Control
 
-## Node-Struktur (im Editor erstellen):
-## Control  ← dieses Script
-## └── VBoxContainer
-##     ├── Label           Text: "Warteraum"
-##     ├── Label           → player_count_label
-##     ├── VBoxContainer   → player_list
-##     ├── HSeparator
-##     ├── Button          → start_button  Text: "Spiel starten"
-##     └── Button          → leave_button  Text: "Verlassen"
-
 @onready var player_list        : VBoxContainer = $VBoxContainer/player_list
+@onready var ip_adresse 		: LineEdit 		= $VBoxContainer/HBoxContainer/ip_adresse
 @onready var player_count_label : Label         = $VBoxContainer/player_count_label
 @onready var start_button       : Button        = $VBoxContainer/start_button
 @onready var leave_button       : Button        = $VBoxContainer/leave_button
+
 
 const MENU_SCENE = "res://Scene/MENU_SCENE.tscn" # ← anpassen
 const GAME_SCENE = "res://Scene/GAME_SCENE.tscn" # ← anpassen
 
 func _ready() -> void:
 	start_button.visible  = LowLvlNetworkHandler.is_server
-
+	if LowLvlNetworkHandler.is_server:
+		$VBoxContainer/HBoxContainer/ip_adresse.text = LowLvlNetworkHandler.local_ip
 	
 	if LowLvlNetworkHandler.is_server:
 		ServerNetworkGlobals.player_joined_lobby.connect(_on_player_joined)

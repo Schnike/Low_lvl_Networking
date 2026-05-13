@@ -6,7 +6,7 @@ const MIN_DISTANCE   := 200.0
 ## Radius der Overlap-Prüfung (sollte MIN_DISTANCE / 2 sein)
 const CHECK_RADIUS   := 75.0
 ## Abstand zum Bildschirmrand
-const SPAWN_MARGIN   := 120.0
+const SPAWN_MARGIN   := 300.0
 ## Maximale Versuche bevor Fallback genutzt wird
 const MAX_ATTEMPTS   := 30
 

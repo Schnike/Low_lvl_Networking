@@ -1,6 +1,5 @@
 extends Node
 
-signal handle_laser_position(peer_id: int, laser_position: LaserPosition)
 signal laser_spawn_received(spawn: LaserSpawn)
 signal laser_destroy_received(laser_id: int)
 signal handle_player_position(peer_id: int, player_position: PlayerPosition)
@@ -38,8 +37,6 @@ func one_server_packet(peer_id: int, data: PackedByteArray) -> void:
 	match packet_type:
 		PacketInfo.PACKET_TYPE.PLAYER_POSITION:
 			handle_player_position.emit(peer_id, PlayerPosition.create_from_data(data))
-		PacketInfo.PACKET_TYPE.LASER_POSITION:
-			handle_laser_position.emit(peer_id, LaserPosition.create_from_data(data))
 		PacketInfo.PACKET_TYPE.LASER_SPAWN:
 			_handle_laser_spawn(peer_id, data)
 		PacketInfo.PACKET_TYPE.LASER_DESTROY:

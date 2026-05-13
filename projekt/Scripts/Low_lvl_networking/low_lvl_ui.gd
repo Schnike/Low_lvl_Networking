@@ -15,7 +15,7 @@ class_name MainMenuUI
 @onready var status_label : Label    = $VBoxContainer/search_game/status_label
  
 const WAITING_ROOM_SCENE = "res://Scene/WAITING_ROOM_SCENE.tscn"
- 
+
 func _ready() -> void:
 	ip_input.text  = "127.0.0.1"
 	status_label.text = ""

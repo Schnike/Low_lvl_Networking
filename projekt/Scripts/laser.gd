@@ -31,10 +31,6 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	
-	if LowLvlNetworkHandler.is_server:
-		LaserPosition.create(owner_id, global_position, global_rotation).broadcast(LowLvlNetworkHandler.connection)	
-	else:
-		LaserPosition.create(owner_id, global_position, global_rotation).send(LowLvlNetworkHandler.server_peer)
 
 func _broadcast_destroy() -> void:
 	if LowLvlNetworkHandler.is_server:
@@ -46,14 +42,3 @@ func _on_timer_timeout() -> void:
 	if is_authority:
 		_broadcast_destroy()
 	queue_free()
-
-func server_handle_laser_position(peer_id: int, laser_position: LaserPosition) -> void:
-	if owner_id != peer_id: return
-	global_position = laser_position.position
-	global_rotation = laser_position.rotation
-	LaserPosition.create(owner_id, global_position, global_rotation).broadcast(LowLvlNetworkHandler.connection)
-	
-func client_handle_laser_position(laser_position: LaserPosition) -> void:
-	if is_authority || owner_id != laser_position.id: return
-	global_rotation = laser_position.rotation
-	global_position = laser_position.position
