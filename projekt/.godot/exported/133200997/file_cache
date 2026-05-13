@@ -15,7 +15,7 @@ res://Objects/Laser/LaserHandler.tscn::d82995496b617c160c0ad36daf2a7541::1776961
 res://Objects/Laser/laser_blue.tscn::d100f8632c3b1cace13dde4cf6f94478::1778582390::res://.godot/exported/133200997/export-15d176b0f3349e474b37f36c1afa86d0-laser_blue.scn
 res://Objects/Laser/laser_handler.tscn::274021396d50683e46cc248eb9992895::1776961708::res://.godot/exported/133200997/export-02c59e20cd497c4edd54a4c994f4a9e0-laser_handler.scn
 res://Objects/Player/player.tscn::bea8241b3db4c680a56cddc95d3b6049::1778584363::res://.godot/exported/133200997/export-1d6ddfa15260153584652ed5e396b224-player.scn
-res://Scene/GAME_SCENE.tscn::d09c6bcb3b0f81713baf62b071793c13::1778632588::res://.godot/exported/133200997/export-da3a78f9ac2641eb17d765f09b32a418-GAME_SCENE.scn
+res://Scene/GAME_SCENE.tscn::d09c6bcb3b0f81713baf62b071793c13::1778682138::res://.godot/exported/133200997/export-da3a78f9ac2641eb17d765f09b32a418-GAME_SCENE.scn
 res://Scene/MENU_SCENE.tscn::9234e55ff5244e104b6b7b47d31dacde::1778631101::res://.godot/exported/133200997/export-5ca7def36f88ea8ecf8dec39b4d2ece1-MENU_SCENE.scn
 res://Scene/WAITING_ROOM_SCENE.tscn::fff1c56f1a33ee52fe560d55c3301ca7::1778631982::res://.godot/exported/133200997/export-ec1c5f8658f3e97fd4925a6ee9f81f79-WAITING_ROOM_SCENE.scn
-res://Scripts/Shader/sky.tres::50f122109202ed810d336b41873b8813::1778630614::res://.godot/exported/133200997/export-6d1b0562b2dafba371fe52d3b50fc6bc-sky.res
+res://Scripts/Shader/sky.tres::50f122109202ed810d336b41873b8813::1778681033::res://.godot/exported/133200997/export-6d1b0562b2dafba371fe52d3b50fc6bc-sky.res
