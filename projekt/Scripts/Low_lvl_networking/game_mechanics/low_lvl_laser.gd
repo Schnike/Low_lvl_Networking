@@ -34,8 +34,10 @@ func _physics_process(delta: float) -> void:
 
 func _broadcast_destroy() -> void:
 	if LowLvlNetworkHandler.is_server:
+		HostStatisticHandler.track_sent(LaserDestroy.create(owner_id, laser_id).encode())
 		LaserDestroy.create(owner_id, laser_id).broadcast(LowLvlNetworkHandler.connection)
 	else:
+		PeerStatisticHandler.track_sent(LaserDestroy.create(owner_id, laser_id).encode())
 		LaserDestroy.create(owner_id, laser_id).send(LowLvlNetworkHandler.server_peer)
 
 func _on_timer_timeout() -> void:

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xfh5xgx2q0j5"]
 
 [ext_resource type="Texture2D" uid="uid://dppj5ixw6ovqn" path="res://Objects/Laser/Sprite/sprite_23.png" id="1_entck"]
-[ext_resource type="Script" uid="uid://dfwonumcrhmge" path="res://Scripts/laser.gd" id="2_1jljp"]
+[ext_resource type="Script" uid="uid://dfwonumcrhmge" path="res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_laser.gd" id="2_1jljp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1jljp"]
 height = 236.0

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3vemvokgbrek"]
 
-[ext_resource type="Script" uid="uid://bs5j25fhamkc4" path="res://Scripts/player.gd" id="1_yw17q"]
+[ext_resource type="Script" uid="uid://bs5j25fhamkc4" path="res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_player.gd" id="1_yw17q"]
 [ext_resource type="PackedScene" uid="uid://xfh5xgx2q0j5" path="res://Objects/Laser/laser_blue.tscn" id="2_l2ya6"]
 [ext_resource type="Texture2D" uid="uid://sv1puvgky55" path="res://Objects/Player/Sprite/pixil-frame-0.png" id="3_l2ya6"]
 

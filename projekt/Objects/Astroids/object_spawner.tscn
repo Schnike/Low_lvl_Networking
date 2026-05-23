@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxptp6n6spu4f"]
 
-[ext_resource type="Script" uid="uid://cuwuf72i5h6wt" path="res://Scripts/object_spawner.gd" id="1_b00m8"]
+[ext_resource type="Script" uid="uid://cuwuf72i5h6wt" path="res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_object_spawner.gd" id="1_b00m8"]
 [ext_resource type="PackedScene" uid="uid://dgpna3omh7dhf" path="res://Objects/Astroids/Astroid_s_1.tscn" id="2_x8o5p"]
 [ext_resource type="PackedScene" uid="uid://cq183i50i3kg" path="res://Objects/Astroids/Astroid_m_1.tscn" id="3_j1t5b"]
 [ext_resource type="PackedScene" uid="uid://c881i2fg2dua" path="res://Objects/Astroids/Astroid_m_2.tscn" id="4_njdrr"]

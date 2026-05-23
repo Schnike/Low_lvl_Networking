@@ -66,8 +66,10 @@ func _physics_process(delta: float) -> void:
 		global_position.x = 0
 	
 	if LowLvlNetworkHandler.is_server:
+		HostStatisticHandler.track_sent(PlayerPosition.create(owner_id, global_position, global_rotation).encode())
 		PlayerPosition.create(owner_id, global_position, global_rotation).broadcast(LowLvlNetworkHandler.connection)	
 	else:
+		PeerStatisticHandler.track_sent(PlayerPosition.create(owner_id, global_position, global_rotation).encode())
 		PlayerPosition.create(owner_id, global_position, global_rotation).send(LowLvlNetworkHandler.server_peer)
 		
 func shoot_laser():
@@ -81,8 +83,10 @@ func shoot_laser():
 	# Spawn-Paket senden damit Remote-Spieler den Laser auch sehen
 	var spawn := LaserSpawn.create(owner_id, _laser_counter, l.global_position, l.rotation)
 	if LowLvlNetworkHandler.is_server:
+		HostStatisticHandler.track_sent(spawn.encode())
 		spawn.broadcast(LowLvlNetworkHandler.connection)
 	else:
+		PeerStatisticHandler.track_sent(spawn.encode())
 		spawn.send(LowLvlNetworkHandler.server_peer)
 	
 
@@ -90,6 +94,7 @@ func server_handle_player_position(peer_id: int, player_position: PlayerPosition
 	if owner_id != peer_id: return
 	global_position = player_position.position
 	global_rotation = player_position.rotation
+	HostStatisticHandler.track_sent(PlayerPosition.create(owner_id, global_position, global_rotation).encode())
 	PlayerPosition.create(owner_id, global_position, global_rotation).broadcast(LowLvlNetworkHandler.connection)
 	
 func client_handle_player_position(player_position: PlayerPosition) -> void:
@@ -101,8 +106,10 @@ func _report_death(victim_id: int) -> void:
 	_is_dead = true   # kein weiterer Aufruf bis dieser Node entfernt wird
 	print("Player ",victim_id," died")
 	if LowLvlNetworkHandler.is_server:
+		HostStatisticHandler.track_sent(PlayerDeath.create(victim_id).encode())
 		ServerNetworkGlobals.report_player_death(victim_id)
 	else:
+		PeerStatisticHandler.track_sent(PlayerDeath.create(victim_id).encode())
 		PlayerDeath.create(victim_id).send(LowLvlNetworkHandler.server_peer)
 
 func _check_death() -> void:

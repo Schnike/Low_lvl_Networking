@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxckv1vypbbc2"]
 
-[ext_resource type="Script" uid="uid://kcwtnluk80yv" path="res://Scripts/lobby/waiting_room.gd" id="1_36l3j"]
+[ext_resource type="Script" uid="uid://kcwtnluk80yv" path="res://Scripts/Low_lvl_networking/lobby/waiting_room.gd" id="1_36l3j"]
 [ext_resource type="Texture2D" uid="uid://crpkqu1ogj31r" path="res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Purple Nebula/Purple_Nebula_06-1024x1024.png" id="2_21vom"]
 
 [node name="WaitingRoomScene" type="Control" unique_id=1382720962]

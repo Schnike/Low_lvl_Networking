@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tfb2hnjrqmu2"]
 
-[ext_resource type="Script" uid="uid://bhvemftu4etcv" path="res://Scripts/Low_lvl_networking/low_lvl_ui.gd" id="1_kwxli"]
+[ext_resource type="Script" uid="uid://bhvemftu4etcv" path="res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_ui.gd" id="1_kwxli"]
 [ext_resource type="FontFile" uid="uid://clnsyjrv6xnfn" path="res://Font/toxigenesis.rg-bold.otf" id="2_bc5s1"]
 [ext_resource type="Texture2D" uid="uid://bkrppa7xqiyee" path="res://Objects/SBS - Seamless Space Backgrounds - Large 1024x1024/Large 1024x1024/Blue Nebula/Blue_Nebula_08-1024x1024.png" id="2_kwxli"]
 

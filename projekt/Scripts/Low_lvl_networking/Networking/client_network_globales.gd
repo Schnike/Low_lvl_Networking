@@ -25,6 +25,7 @@ func _ready() -> void:
 	LowLvlNetworkHandler.one_connected_to_server.connect(_on_connected_to_server)
  
 func _on_connected_to_server() -> void:
+	PeerStatisticHandler.track_sent(LobbyInfo.create(id, local_player_name).encode())
 	LobbyInfo.create(id, local_player_name).send(LowLvlNetworkHandler.server_peer)
 
  
