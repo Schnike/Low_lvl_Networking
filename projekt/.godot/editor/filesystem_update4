@@ -1,11 +1,6 @@
-res://Scene/GAME_SCENE.tscn
-res://Scripts/Shader/sky.gdshader
-res://Scripts/Shader/sky.tres
-res://Scripts/Low_lvl_networking/Statistics/host_statistic.gd
-res://Scripts/Low_lvl_networking/Statistics/peer_statistic.gd
-res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_main_scene.gd
-res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_game_UI.gd
-res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_player_spawner.gd
-res://Scripts/Low_lvl_networking/packet_ifo/laser_destroy.gd
 res://Objects/Astroids/Astroid_b_3.tscn
-res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_object_spawner.gd
+res://Scripts/Shader/sky.tres
+res://Scripts/Shader/sky.gdshader
+res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_player_spawner.gd
+res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_main_scene.gd
+res://Scene/GAME_SCENE.tscn

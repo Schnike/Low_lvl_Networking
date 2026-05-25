@@ -20,6 +20,9 @@ const PLAYER_COLORS := [
 func _ready() -> void:
 	ServerNetworkGlobals.player_died.connect(_on_player_died)
 	ClientNetworkGlobales.player_died.connect(_on_player_died)
+
+
+func spawn_all_players() -> void:
 	if LowLvlNetworkHandler.is_server:
 		for peer_id in ServerNetworkGlobals.peer_ids:
 			spawn_player(peer_id)
@@ -31,58 +34,54 @@ func _ready() -> void:
 			if remote_id != ClientNetworkGlobales.id:
 				spawn_player(remote_id)
 
-
-
 func spawn_player(id: int) -> void:
 	var player = LOW_LEVEL_NETWORK_PLAYER.instantiate()
 	player.owner_id = id
 	player.name = str(id)
 	player.modulate = _color_for_id(id)
-	add_child(player)
+
 	var is_local: bool = (LowLvlNetworkHandler.is_server and id == 0) \
 						 or (not LowLvlNetworkHandler.is_server and id == ClientNetworkGlobales.id)
 	if is_local:
-		var pos: Vector2 = await _find_spawn_position()
+		var pos: Vector2 = _find_spawn_position()  # kein await mehr
+		add_child(player)
 		player.global_position = pos
 		_used_positions.append(pos)
+	else:
+		add_child(player)
 
-
+# Komplett ersetzen:
 func _find_spawn_position() -> Vector2:
 	var screen: Vector2 = get_viewport().size
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	var check_area := Area2D.new()
-	var col        := CollisionShape2D.new()
-	var circle     := CircleShape2D.new()
-	circle.radius  = CHECK_RADIUS
-	col.shape      = circle
-	check_area.add_child(col)
-	check_area.collision_mask = 3
-	add_child(check_area)
-	var result := Vector2.ZERO
-	var found  := false
+	var margin := SPAWN_MARGIN
+
+	var shape := CircleShape2D.new()
+	shape.radius = CHECK_RADIUS
+	var space_state := get_viewport().get_world_2d().direct_space_state
+
 	for _attempt in MAX_ATTEMPTS:
 		var candidate := Vector2(
-			randf_range(SPAWN_MARGIN, screen.x - SPAWN_MARGIN),
-			randf_range(SPAWN_MARGIN, screen.y - SPAWN_MARGIN)
+			randf_range(margin, screen.x - margin),
+			randf_range(margin, screen.y - margin)
 		)
+
 		if _too_close_to_used(candidate):
 			continue
-		check_area.global_position = candidate
-		await get_tree().physics_frame
-		if check_area.has_overlapping_bodies():
-			continue
-		result = candidate
-		found  = true
-		break
-	check_area.queue_free()
-	if not found:
-		push_warning("LowLvlPlayerSpawner: Kein freier Spawn-Punkt nach %d Versuchen – Fallback!" % MAX_ATTEMPTS)
-		result = Vector2(
-			randf_range(SPAWN_MARGIN, screen.x - SPAWN_MARGIN),
-			randf_range(SPAWN_MARGIN, screen.y - SPAWN_MARGIN)
-		)
-	return result
+
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = shape
+		query.transform = Transform2D(0, candidate)
+		query.collide_with_bodies = true
+		query.collide_with_areas = true
+
+		if space_state.intersect_shape(query).is_empty():
+			return candidate
+
+	push_warning("LowLvlPlayerSpawner: Kein freier Platz – Fallback!")
+	return Vector2(
+		randf_range(margin, screen.x - margin),
+		randf_range(margin, screen.y - margin)
+	)
  
  
 func _too_close_to_used(candidate: Vector2) -> bool:
@@ -95,7 +94,6 @@ func _color_for_id(id: int) -> Color:
 	return PLAYER_COLORS[id % PLAYER_COLORS.size()]
 
 func _on_player_died(peer_id: int) -> void:
-
 	var player := get_node_or_null(str(peer_id))
 	if player:
 		player.queue_free()
