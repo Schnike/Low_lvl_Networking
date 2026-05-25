@@ -57,14 +57,14 @@ var peak_lobby_size: int = 0
 
 func _ready() -> void:
 	log_prefix = "[HOST-STAT]"
+	# on_peer_connected feuert nur auf dem Server → garantiert richtige Rolle
+	LowLvlNetworkHandler.on_peer_connected.connect(_init_as_host, CONNECT_ONE_SHOT)
 
-	# Nur auf der Server-Seite sinnvoll – früh prüfen
-	if not LowLvlNetworkHandler.is_server:
-		set_process(false)
-		return
-
+func _init_as_host(first_peer_id: int) -> void:
 	super._ready()
 	_connect_signals()
+	# Ersten Peer nachholen, da Signal schon gefeuert hat
+	_on_peer_connected(first_peer_id)
 
 
 # ── Signal-Verbindungen ───────────────────────────────────────────────────────

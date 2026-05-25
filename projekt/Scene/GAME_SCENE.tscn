@@ -6,7 +6,7 @@
 [ext_resource type="Material" uid="uid://dgtnu0shxffjj" path="res://Scripts/Shader/sky.tres" id="5_xaisd"]
 [ext_resource type="PackedScene" uid="uid://djceopgp7sq1k" path="res://Objects/Laser/LaserHandler.tscn" id="5_yf03s"]
 [ext_resource type="Texture2D" uid="uid://ce66mw4yraflp" path="res://icon.svg" id="6_rkt1k"]
-[ext_resource type="Script" uid="uid://bfleopctjlvlk" path="res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_win_screen.gd" id="7_xaisd"]
+[ext_resource type="Script" uid="uid://bfleopctjlvlk" path="res://Scripts/Low_lvl_networking/game_mechanics/low_lvl_game_UI.gd" id="7_xaisd"]
 
 [node name="Game" type="Node2D" unique_id=452946630]
 script = ExtResource("1_es5dw")
@@ -30,6 +30,7 @@ texture = ExtResource("6_rkt1k")
 script = ExtResource("7_xaisd")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1307650279]
+self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -54,4 +55,9 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Back to Lobby"
 
+[node name="leave_button" type="Button" parent="CanvasLayer/PanelContainer" unique_id=55687728]
+layout_mode = 2
+text = "leave game"
+
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/back_button" to="CanvasLayer" method="_on_back_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/leave_button" to="CanvasLayer" method="_on_leave_game_pressed"]

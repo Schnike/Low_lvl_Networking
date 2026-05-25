@@ -1,8 +1,8 @@
+Button
 LineEdit
 Label
 HBoxContainer
 Area2D
-Button
 VBoxContainer
 PanelContainer
 CanvasLayer
@@ -12,4 +12,3 @@ CollisionShape2D
 Control
 Node2D
 StaticBody2D
-RigidBody2D

@@ -1,17 +1,11 @@
 extends Node
 
 const LOW_LEVEL_NETWORK_PLAYER = preload("res://Objects/Player/player.tscn")
-## Mindestabstand zwischen Spawn-Punkten
 const MIN_DISTANCE   := 200.0
-## Radius der Overlap-Prüfung (sollte MIN_DISTANCE / 2 sein)
 const CHECK_RADIUS   := 75.0
-## Abstand zum Bildschirmrand
 const SPAWN_MARGIN   := 300.0
-## Maximale Versuche bevor Fallback genutzt wird
 const MAX_ATTEMPTS   := 30
-
 var player_colors: Array=[]
-## Bereits belegte Spawn-Positionen in dieser Session
 var _used_positions: Array[Vector2] = []
 const PLAYER_COLORS := [
 	Color.CYAN,
@@ -22,6 +16,7 @@ const PLAYER_COLORS := [
 	Color.ORANGE,
 	Color.CADET_BLUE
 ]
+
 func _ready() -> void:
 	ServerNetworkGlobals.player_died.connect(_on_player_died)
 	ClientNetworkGlobales.player_died.connect(_on_player_died)
@@ -37,7 +32,7 @@ func _ready() -> void:
 				spawn_player(remote_id)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func spawn_player(id: int) -> void:
 	var player = LOW_LEVEL_NETWORK_PLAYER.instantiate()
 	player.owner_id = id
@@ -51,13 +46,11 @@ func spawn_player(id: int) -> void:
 		player.global_position = pos
 		_used_positions.append(pos)
 
-## Sucht per Area2D-Overlap eine freie Spawn-Position.
-## Gibt einen Fallback-Punkt zurück wenn nach MAX_ATTEMPTS kein freier Platz
-## gefunden wurde.
+
 func _find_spawn_position() -> Vector2:
 	var screen: Vector2 = get_viewport().size
- 
-	# Temporäre Area2D zum Prüfen aufbauen
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	var check_area := Area2D.new()
 	var col        := CollisionShape2D.new()
 	var circle     := CircleShape2D.new()
@@ -66,42 +59,29 @@ func _find_spawn_position() -> Vector2:
 	check_area.add_child(col)
 	check_area.collision_mask = 3
 	add_child(check_area)
- 
 	var result := Vector2.ZERO
 	var found  := false
- 
 	for _attempt in MAX_ATTEMPTS:
 		var candidate := Vector2(
 			randf_range(SPAWN_MARGIN, screen.x - SPAWN_MARGIN),
 			randf_range(SPAWN_MARGIN, screen.y - SPAWN_MARGIN)
 		)
- 
-		# 1) Mindestabstand zu bereits gesetzten Spawn-Punkten prüfen
 		if _too_close_to_used(candidate):
 			continue
- 
-		# 2) Area2D an Kandidaten-Position setzen und einen Physics-Frame warten,
-		#    damit Godot die Überlappungen berechnen kann
 		check_area.global_position = candidate
 		await get_tree().physics_frame
- 
-		# 3) Asteroiden / andere PhysicsBodies im Radius prüfen
 		if check_area.has_overlapping_bodies():
 			continue
- 
 		result = candidate
 		found  = true
 		break
- 
 	check_area.queue_free()
- 
 	if not found:
 		push_warning("LowLvlPlayerSpawner: Kein freier Spawn-Punkt nach %d Versuchen – Fallback!" % MAX_ATTEMPTS)
 		result = Vector2(
 			randf_range(SPAWN_MARGIN, screen.x - SPAWN_MARGIN),
 			randf_range(SPAWN_MARGIN, screen.y - SPAWN_MARGIN)
 		)
- 
 	return result
  
  
@@ -115,7 +95,7 @@ func _color_for_id(id: int) -> Color:
 	return PLAYER_COLORS[id % PLAYER_COLORS.size()]
 
 func _on_player_died(peer_id: int) -> void:
-	# Spieler-Node aus der Szene entfernen
+
 	var player := get_node_or_null(str(peer_id))
 	if player:
 		player.queue_free()

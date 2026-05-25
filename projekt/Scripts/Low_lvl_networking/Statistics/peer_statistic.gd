@@ -59,14 +59,14 @@ var local_peer_id: int = -1
 
 func _ready() -> void:
 	log_prefix = "[PEER-STAT]"
+	# one_connected_to_server feuert nur beim Client → garantiert richtige Rolle
+	LowLvlNetworkHandler.one_connected_to_server.connect(_init_as_peer, CONNECT_ONE_SHOT)
 
-	# Nur auf der Client-Seite sinnvoll
-	if LowLvlNetworkHandler.is_server:
-		set_process(false)
-		return
-
+func _init_as_peer() -> void:
 	super._ready()
 	_connect_signals()
+	# Verbindung direkt als erstes Event mitzählen
+	_on_connected()
 
 
 func _process(delta: float) -> void:

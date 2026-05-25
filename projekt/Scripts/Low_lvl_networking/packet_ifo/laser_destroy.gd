@@ -8,6 +8,7 @@ static func create(owner_id: int, laser_id: int) -> LaserDestroy:
 	info.packet_type = PACKET_TYPE.LASER_DESTROY
 	info.flag = ENetPacketPeer.FLAG_RELIABLE
 	info.owner_id = owner_id
+	info.laser_id = laser_id
 	return info
  
 static func create_from_data(data: PackedByteArray) -> LaserDestroy:

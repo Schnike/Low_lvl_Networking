@@ -11,8 +11,6 @@ const MIN_DIST = { "s": 80.0, "m": 140.0, "b": 220.0 }
 
 var _spawned_positions: Array[Vector2] = []
 
-func _ready() -> void:
-	randomize()
 
 func get_random_point_inside(p1: Vector2, p2: Vector2) -> Vector2:
 	var x_value: float = randf_range(p1.x, p2.x)
