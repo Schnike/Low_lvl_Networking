@@ -75,7 +75,7 @@ func handle_events() -> void:
 		
 	
 
-func start_server(ip_address: String = "0.0.0.0", port: int = 42069) -> void:
+func start_server(ip_address: String = "0.0.0.0", port: int = 7777) -> void:
 	connection = ENetConnection.new()
 	var error: Error = connection.create_host_bound(ip_address, port)
 	if error:
@@ -100,7 +100,7 @@ func peer_disconnected(peer: ENetPacketPeer) -> void:
 	print("Successfully disconnected: ", peer_id, " from server")
 	one_peer_disconnected.emit(peer_id)
 
-func start_client(ip_address: String = "127.0.0.1", port: int = 42069) -> void:
+func start_client(ip_address: String = "127.0.0.1", port: int = 7777) -> void:
 	connection = ENetConnection.new()
 	var error: Error = connection.create_host(1)
 	if error:
