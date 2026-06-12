@@ -1,18 +1,17 @@
-#Baseclass
 class_name PacketInfo
 
-enum PACKET_TYPE{
-	ID_ASSIGNMENT = 0,
+enum PACKET_TYPE {
+	ID_ASSIGNMENT   = 0,  # Server → neuer Client: weist Peer-ID und Remote-IDs zu
 	LOBBY_INFO      = 1,  # Client → Server: eigener Name nach Connect
 	LOBBY_STATE     = 2,  # Server → Client: alle aktuellen Spieler
 	PLAYER_LEFT     = 3,  # Server → alle:  wer hat die Lobby verlassen
-	GAME_START      = 4,  # Server → alle:  Spiel startet
-	GAME_OVER      = 5,
-	LASER_DESTROY = 6,
-	LASER_SPAWN = 7,
-	PLAYER_POSITION = 8, 
-	PLAYER_DEATH = 9,
-	PLAYERS_STATE = 10,
+	GAME_START      = 4,  # Server → alle:  Spiel startet (inkl. Map-Seed)
+	GAME_OVER       = 5,  # Server → alle:  Spiel beendet (Sieger-ID)
+	LASER_DESTROY   = 6,  # Beide  → Server/alle: Laser wurde zerstört
+	LASER_SPAWN     = 7,  # Beide  → Server/alle: Laser wurde abgefeuert
+	PLAYER_POSITION = 8,  # Beide  → Server/alle: Position & Rotation eines Spielers
+	PLAYER_DEATH    = 9,  # Beide  → Server: Spieler gestorben
+	PLAYERS_STATE   = 10, # Server → neuer Client: alle aktuellen Spieler im Spiel
 }
 
 var packet_type: PACKET_TYPE

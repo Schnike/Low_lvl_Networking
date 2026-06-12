@@ -1,4 +1,4 @@
 res://Scene/GAME_SCENE.tscn
 res://Scripts/Shader/sky.tres
 res://Scripts/Shader/sky.gdshader
-res://Scripts/Low_lvl_networking/Networking/low_lvl_network_handler.gd
+res://Scripts/Low_lvl_networking/Networking/client_network_globales.gd

@@ -8,16 +8,17 @@ extends CharacterBody2D
 @onready var muzzle = $Muzzle
 @onready var collider = $Area2D
 @export var laser_scene: PackedScene
+
+var owner_id: int
+var shoot_cd = false
+var _is_dead  := false
+var _laser_counter: int = 0
 var is_authority: bool:
 	get: 
 		if LowLvlNetworkHandler.is_server:
 			return owner_id == 0
 		return owner_id == ClientNetworkGlobales.id
 
-var owner_id: int
-var shoot_cd = false
-var _is_dead  := false
-var _laser_counter: int = 0
 
 func _enter_tree() -> void:
 	ServerNetworkGlobals.handle_player_position.connect(server_handle_player_position)
@@ -28,33 +29,25 @@ func _exit_tree() -> void:
 	ClientNetworkGlobales.handle_player_position.disconnect(client_handle_player_position)
 
 func _physics_process(delta: float) -> void:
-	
 	if !is_authority: return
-	
 	var input_vector := Vector2(0, Input.get_axis("move_foward", "move_backward"))
 	velocity += input_vector.rotated(rotation) * acceleration
 	velocity = velocity.limit_length(max_speed)
-	
 	if Input.is_action_pressed("turn_right"):
 		rotate(deg_to_rad(rotation_speed*delta))
 	if Input.is_action_pressed("turn_left"):
 		rotate(deg_to_rad(-rotation_speed*delta))
-
 	if input_vector.y == 0:
 		velocity = velocity.move_toward(Vector2.ZERO, 3)
-	
 	if Input.is_action_pressed("shoot"):
 		if !shoot_cd:
 			shoot_cd = true
 			shoot_laser()
 			await get_tree().create_timer(firerate).timeout
 			shoot_cd = false
-
 	move_and_slide()
-	
 	if !_is_dead:
 		_check_death()
-		
 	var screen_size = get_viewport_rect().size
 	if global_position.y < 0:
 		global_position.y = screen_size.y
@@ -80,7 +73,6 @@ func shoot_laser():
 	l.global_position = muzzle.global_position
 	l.rotation = rotation
 	get_tree().current_scene.get_node("LaserHandler").add_child(l)
-	# Spawn-Paket senden damit Remote-Spieler den Laser auch sehen
 	var spawn := LaserSpawn.create(owner_id, _laser_counter, l.global_position, l.rotation)
 	if LowLvlNetworkHandler.is_server:
 		HostStatisticHandler.track_sent(spawn.encode())
@@ -103,7 +95,7 @@ func client_handle_player_position(player_position: PlayerPosition) -> void:
 	global_position = player_position.position
 
 func _report_death(victim_id: int) -> void:
-	_is_dead = true   # kein weiterer Aufruf bis dieser Node entfernt wird
+	_is_dead = true
 	print("Player ",victim_id," died")
 	if LowLvlNetworkHandler.is_server:
 		HostStatisticHandler.track_sent(PlayerDeath.create(victim_id).encode())
@@ -113,9 +105,7 @@ func _report_death(victim_id: int) -> void:
 		PlayerDeath.create(victim_id).send(LowLvlNetworkHandler.server_peer)
 
 func _check_death() -> void:
-	# Laser sind Area2D → has_overlapping_areas()
 	for area in collider.get_overlapping_areas():
 		if "owner_id" in area and area.owner_id != owner_id:
-			# Fremder Laser trifft uns
 			_report_death(owner_id)
 			return

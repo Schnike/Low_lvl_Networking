@@ -49,27 +49,23 @@ func handle_events() -> void:
 			ENetConnection.EVENT_ERROR:
 				push_warning("Package resulted in an unknown error!")
 				return
-			
 			ENetConnection.EVENT_CONNECT:
 				if is_server:
 					peer_connected(peer)
 				else:
 					connected_to_server()
-			
 			ENetConnection.EVENT_DISCONNECT:
 				if is_server:
 					peer_disconnected(peer)
 				else:
 					disconnected_to_server()
-					return # Return because connection was set to null
-			
+					return
 			ENetConnection.EVENT_RECEIVE:
 				if is_server:
 					one_server_packet.emit(peer.get_meta("id"), peer.get_packet())
 				else:
 					on_client_packet.emit(peer.get_packet())
 			
-		# Call service() again to handle remaining packets in current while loop
 		packet_event = connection.service()
 		event_type = packet_event[0]
 		
@@ -112,7 +108,6 @@ func start_client(ip_address: String = "127.0.0.1", port: int = 7777) -> void:
 
 func disconnected_to_client() -> void:
 	if is_server: return
-	
 	server_peer.peer_disconnect()
 
 func connected_to_server() -> void:

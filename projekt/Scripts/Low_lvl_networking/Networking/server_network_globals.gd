@@ -26,7 +26,6 @@ func on_peer_connected(peer_id: int) -> void:
  
 func one_peer_disconnected(peer_id: int) -> void:
 	peer_ids.erase(peer_id)
-	
 	if lobby_players.has(peer_id):
 		lobby_players.erase(peer_id)
 		player_left_lobby.emit(peer_id)
@@ -45,11 +44,11 @@ func one_server_packet(peer_id: int, data: PackedByteArray) -> void:
 		PacketInfo.PACKET_TYPE.LOBBY_INFO:
 			_handle_lobby_info(peer_id, data)
 		PacketInfo.PACKET_TYPE.PLAYER_DEATH:
-			# Client meldet, wen er getroffen hat
 			var death := PlayerDeath.create_from_data(data)
 			report_player_death(death.id)
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
+
 func _handle_laser_spawn(peer_id: int, data: PackedByteArray) -> void:
 	HostStatisticHandler.track_sent(LaserSpawn.create_from_data(data).encode())
 	LaserSpawn.create_from_data(data).broadcast(LowLvlNetworkHandler.connection)

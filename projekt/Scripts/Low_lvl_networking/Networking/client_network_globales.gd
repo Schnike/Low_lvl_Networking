@@ -7,12 +7,10 @@ signal laser_spawn_received(spawn: LaserSpawn)
 signal laser_destroy_received(laser_id: int)
 signal player_died(peer_id: int)
 signal game_over(winner_name: String) 
-# Lobby-Signale
 signal player_joined_lobby(peer_id: int, player_name: String)
 signal player_left_lobby(peer_id: int)
 signal lobby_state_received(players: Dictionary)
 signal game_start_received()
-
 
 var id: int = -1
 var remote_ids: Array[int]

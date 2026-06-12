@@ -43,7 +43,7 @@ func spawn_player(id: int) -> void:
 	var is_local: bool = (LowLvlNetworkHandler.is_server and id == 0) \
 						 or (not LowLvlNetworkHandler.is_server and id == ClientNetworkGlobales.id)
 	if is_local:
-		var pos: Vector2 = _find_spawn_position()  # kein await mehr
+		var pos: Vector2 = _find_spawn_position()
 		add_child(player)
 		player.global_position = pos
 		_used_positions.append(pos)
