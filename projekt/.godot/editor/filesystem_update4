@@ -1,4 +1,7 @@
-res://Scene/GAME_SCENE.tscn
+res://Objects/Player/player.tscn
 res://Scripts/Shader/sky.tres
 res://Scripts/Shader/sky.gdshader
-res://Scripts/Low_lvl_networking/Networking/client_network_globales.gd
+res://Scripts/Low_lvl_networking/Statistics/network_statistic.gd
+res://Scripts/Low_lvl_networking/Statistics/peer_statistic.gd
+res://Scripts/Low_lvl_networking/packet_ifo/packet_info.gd
+res://Scripts/Low_lvl_networking/Statistics/host_statistic.gd

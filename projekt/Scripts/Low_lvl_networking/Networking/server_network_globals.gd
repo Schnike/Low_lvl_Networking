@@ -65,15 +65,12 @@ func _handle_lobby_info(peer_id: int, data: PackedByteArray) -> void:
 	var name := info.player_name.strip_edges()
 	if name.is_empty():
 		name = "Spieler_%d" % peer_id
-	
 	lobby_players[peer_id] = name
 	player_joined_lobby.emit(peer_id, name)
-	
 	HostStatisticHandler.track_sent(LobbyState.create(lobby_players).encode())
 	var peer : ENetPacketPeer = LowLvlNetworkHandler.client_peers.get(peer_id)
 	if peer:
 		LobbyState.create(lobby_players).send(peer)
-	
 	
 	var join_packet := LobbyInfo.create(peer_id, name)
 	join_packet.packet_type = PacketInfo.PACKET_TYPE.LOBBY_INFO

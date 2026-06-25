@@ -42,6 +42,30 @@ var _session_start: float = 0.0
 var _log_timer: float = 0.0
 
 
+# ── Ping / RTT ────────────────────────────────────────────────────────────────
+
+## Letzter gemessener Round-Trip-Time in Millisekunden (−1 = noch keine Messung).
+var last_rtt_ms: float = -1.0
+
+## Durchschnittliche RTT über alle bisherigen Messungen.
+var avg_rtt_ms: float = -1.0
+
+## Minimale gemessene RTT.
+var min_rtt_ms: float = INF
+
+## Maximale gemessene RTT.
+var max_rtt_ms: float = -1.0
+
+## Anzahl abgeschlossener RTT-Messungen.
+var ping_count: int = 0
+
+## Interner Sendezeitstempel (msec) für die laufende Messung.
+var _ping_send_time: int = 0
+
+## true, solange auf eine Pong-Antwort gewartet wird.
+var _ping_pending: bool = false
+
+
 # ── Lifecycle ─────────────────────────────────────────────────────────────────
 
 func _ready() -> void:
@@ -68,6 +92,7 @@ func dump() -> void:
 	_log_header("Statistik-Dump  (Laufzeit: %.1fs)" \
 		% (Time.get_ticks_msec() / 1000.0 - _session_start))
 	_dump_packet_table()
+	_dump_rtt_stats()
 	_log_separator()
 
 
@@ -78,7 +103,52 @@ func reset() -> void:
 	_bytes_received = 0
 	_bytes_sent     = 0
 	_session_start  = Time.get_ticks_msec() / 1000.0
+	last_rtt_ms     = -1.0
+	avg_rtt_ms      = -1.0
+	min_rtt_ms      = INF
+	max_rtt_ms      = -1.0
+	ping_count      = 0
+	_ping_pending   = false
 	_log_header("Zähler zurückgesetzt")
+
+
+# ── Ping-Helfer (intern) ──────────────────────────────────────────────────────
+
+## Startet eine Ping-Messung. Gibt den Sendezeitstempel zurück,
+## der als Payload ins Ping-Paket kodiert werden soll.
+## Aufruf: nur auf Client-Seite (PeerStatistic).
+func _start_ping() -> int:
+	if _ping_pending:
+		return _ping_send_time  # Vorherigen Ping noch abwarten
+	_ping_send_time = Time.get_ticks_msec()
+	_ping_pending   = true
+	return _ping_send_time
+
+
+## Verarbeitet eine empfangene Pong-Antwort und berechnet die RTT.
+## send_timestamp: der Wert, der ursprünglich per _start_ping() zurückgegeben wurde.
+## Aufruf: nur auf Client-Seite (PeerStatistic), wenn Pong empfangen.
+func _finish_ping(send_timestamp: int) -> void:
+	if not _ping_pending:
+		return
+	var rtt: float = float(Time.get_ticks_msec() - send_timestamp)
+	_ping_pending = false
+	last_rtt_ms   = rtt
+	ping_count   += 1
+
+	# Statistik aktualisieren
+	if rtt < min_rtt_ms:
+		min_rtt_ms = rtt
+	if rtt > max_rtt_ms:
+		max_rtt_ms = rtt
+	# Gleitender Durchschnitt
+	if avg_rtt_ms < 0.0:
+		avg_rtt_ms = rtt
+	else:
+		avg_rtt_ms = avg_rtt_ms + (rtt - avg_rtt_ms) / float(ping_count)
+
+	_log_header("RTT: %.1f ms  (Ø %.1f ms, min %.1f ms, max %.1f ms)" \
+		% [last_rtt_ms, avg_rtt_ms, min_rtt_ms, max_rtt_ms])
 
 
 # ── Interne Zähl-Helfer ───────────────────────────────────────────────────────
@@ -116,6 +186,19 @@ func _dump_packet_table() -> void:
 	_log_line("-".repeat(44))
 	_log_line("%-20s %10s %10s" % \
 		["Bytes gesamt", _format_bytes(_bytes_received), _format_bytes(_bytes_sent)])
+
+
+## Gibt die RTT-Statistik aus (wird in dump() automatisch angehängt).
+func _dump_rtt_stats() -> void:
+	_log_line("")
+	if ping_count == 0:
+		_log_line("RTT                  : noch keine Messung")
+		return
+	_log_line("RTT Messungen        : %d" % ping_count)
+	_log_line("RTT letzte           : %.1f ms" % last_rtt_ms)
+	_log_line("RTT Durchschnitt     : %.1f ms" % avg_rtt_ms)
+	_log_line("RTT Minimum          : %.1f ms" % min_rtt_ms)
+	_log_line("RTT Maximum          : %.1f ms" % max_rtt_ms)
 
 
 func _log_header(msg: String) -> void:

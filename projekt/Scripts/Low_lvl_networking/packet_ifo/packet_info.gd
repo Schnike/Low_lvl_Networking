@@ -11,7 +11,8 @@ enum PACKET_TYPE {
 	LASER_SPAWN     = 7,  # Beide  → Server/alle: Laser wurde abgefeuert
 	PLAYER_POSITION = 8,  # Beide  → Server/alle: Position & Rotation eines Spielers
 	PLAYER_DEATH    = 9,  # Beide  → Server: Spieler gestorben
-	PLAYERS_STATE   = 10, # Server → neuer Client: alle aktuellen Spieler im Spiel
+	PING = 10,
+	PONG = 11,
 }
 
 var packet_type: PACKET_TYPE

@@ -35,12 +35,10 @@ func _on_join_button_pressed() -> void:
 	if player_name.is_empty():
 		_set_status("Bitte einen Namen eingeben!", true)
 		return
-	
 	ClientNetworkGlobales.local_player_name = player_name
 	var ip := ip_input.text.strip_edges()
 	if ip.is_empty():
 		ip = "127.0.0.1"
-	
 	_set_status("Verbinde mit %s ..." % ip)
 	LowLvlNetworkHandler.start_client(ip)
 
@@ -50,9 +48,8 @@ func _on_host_button_pressed() -> void:
 	if player_name.is_empty():
 		_set_status("Bitte einen Namen eingeben!", true)
 		return
-	
 	_set_status("Starte Server ...")
 	LowLvlNetworkHandler.start_server()
 	ServerNetworkGlobals.peer_ids.append(0)
-	ServerNetworkGlobals.lobby_players[0] = player_name # Host direkt in Lobby eintragen und Warteraum laden
+	ServerNetworkGlobals.lobby_players[0] = player_name
 	get_tree().change_scene_to_file(WAITING_ROOM_SCENE)
