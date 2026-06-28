@@ -1,14 +1,3 @@
-## network_statistic.gd
-## ─────────────────────────────────────────────────────────────────────────────
-## Basisklasse für Netzwerkstatistiken.
-##
-## Hält gemeinsam genutzte Zähler und Hilfsmethoden, die sowohl von
-## [HostStatistic] (Server-Seite) als auch von [PeerStatistic] (Client-Seite)
-## geerbt werden.
-##
-## Verwendung als Autoload empfohlen – die abgeleiteten Klassen registrieren
-## sich selbst bei den entsprechenden Signalen.
-## ─────────────────────────────────────────────────────────────────────────────
 class_name NetworkStatistic extends Node
 
 
@@ -65,6 +54,10 @@ var _ping_send_time: int = 0
 ## true, solange auf eine Pong-Antwort gewartet wird.
 var _ping_pending: bool = false
 
+## Anzahl Pings, auf die kein Pong innerhalb des Timeouts kam.
+var ping_lost: int = 0
+## Timeout (ms), nach dem ein unbeantworteter Ping als verloren gilt.
+const PING_TIMEOUT_MS: int = 2000
 
 # ── Lifecycle ─────────────────────────────────────────────────────────────────
 
@@ -108,6 +101,7 @@ func reset() -> void:
 	min_rtt_ms      = INF
 	max_rtt_ms      = -1.0
 	ping_count      = 0
+	ping_lost = 0
 	_ping_pending   = false
 	_log_header("Zähler zurückgesetzt")
 
@@ -150,7 +144,14 @@ func _finish_ping(send_timestamp: int) -> void:
 	_log_header("RTT: %.1f ms  (Ø %.1f ms, min %.1f ms, max %.1f ms)" \
 		% [last_rtt_ms, avg_rtt_ms, min_rtt_ms, max_rtt_ms])
 
-
+## Verwirft einen unbeantworteten Ping, damit ein verlorenes Pong
+## das Pingen nicht dauerhaft blockiert.
+func _check_ping_timeout() -> void:
+	if _ping_pending and (Time.get_ticks_msec() - _ping_send_time) > PING_TIMEOUT_MS:
+		_ping_pending = false
+		ping_lost += 1
+		_log_header("Ping ohne Antwort (Timeout) – verworfen (verloren gesamt: %d)" % ping_lost)
+		
 # ── Interne Zähl-Helfer ───────────────────────────────────────────────────────
 
 ## Registriert ein empfangenes Rohpaket (PackedByteArray).
@@ -199,6 +200,7 @@ func _dump_rtt_stats() -> void:
 	_log_line("RTT Durchschnitt     : %.1f ms" % avg_rtt_ms)
 	_log_line("RTT Minimum          : %.1f ms" % min_rtt_ms)
 	_log_line("RTT Maximum          : %.1f ms" % max_rtt_ms)
+	_log_line("RTT verlorene Pings       : %d" % ping_lost)
 
 
 func _log_header(msg: String) -> void:

@@ -1,24 +1,3 @@
-## host_statistic.gd
-## ─────────────────────────────────────────────────────────────────────────────
-## Server-seitige Netzwerkstatistik.
-##
-## Hängt sich automatisch in folgende Signale ein:
-##   • LowLvlNetworkHandler.one_server_packet      → Empfangs-Zähler + Ping-Handler
-##   • LowLvlNetworkHandler.on_peer_connected       → Verbindungs-Zähler
-##   • LowLvlNetworkHandler.one_peer_disconnected   → Trennungs-Zähler
-##   • ServerNetworkGlobals.player_joined_lobby     → Lobby-Eintritte
-##   • ServerNetworkGlobals.player_left_lobby       → Lobby-Austritte
-##   • ServerNetworkGlobals.player_died             → Todes-Ereignisse
-##   • ServerNetworkGlobals.game_started            → Spielstart-Ereignisse
-##   • ServerNetworkGlobals.game_over               → Spielende-Ereignisse
-##
-## Ping/RTT:
-##   Empfängt PING-Pakete vom Client und antwortet sofort mit PONG
-##   (gleicher Timestamp-Payload). Die RTT wird client-seitig gemessen.
-##   Kein zusätzlicher Aufruf nötig – alles automatisch über on_server_packet.
-##
-## Empfohlene Einrichtung: Als Autoload unter dem Namen "HostStatistic" eintragen.
-## ─────────────────────────────────────────────────────────────────────────────
 class_name HostStatistic extends NetworkStatistic
 
 
@@ -113,7 +92,7 @@ func _send_pong(peer_id: int, original_timestamp: int) -> void:
 	buf.encode_u8(0, PacketInfo.PACKET_TYPE.PONG)
 	buf.encode_s64(1, original_timestamp)
 	track_sent(buf)
-	peer.send(0, buf, ENetPacketPeer.FLAG_UNSEQUENCED)
+	peer.send(0, buf, ENetPacketPeer.FLAG_RELIABLE)
 
 
 func _on_peer_connected(peer_id: int) -> void:

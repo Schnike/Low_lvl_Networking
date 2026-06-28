@@ -14,7 +14,6 @@ func _ready() -> void:
 	start_button.visible  = LowLvlNetworkHandler.is_server
 	if LowLvlNetworkHandler.is_server:
 		$VBoxContainer/HBoxContainer/ip_adresse.text = LowLvlNetworkHandler.local_ip
-	
 	if LowLvlNetworkHandler.is_server:
 		ServerNetworkGlobals.player_joined_lobby.connect(_on_player_joined)
 		ServerNetworkGlobals.player_left_lobby.connect(_on_player_left)

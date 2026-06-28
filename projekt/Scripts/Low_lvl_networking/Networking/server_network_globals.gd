@@ -46,6 +46,10 @@ func one_server_packet(peer_id: int, data: PackedByteArray) -> void:
 		PacketInfo.PACKET_TYPE.PLAYER_DEATH:
 			var death := PlayerDeath.create_from_data(data)
 			report_player_death(death.id)
+		PacketInfo.PACKET_TYPE.PING:
+			pass
+		PacketInfo.PACKET_TYPE.PONG:
+			pass
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
 

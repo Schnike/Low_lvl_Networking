@@ -1,26 +1,3 @@
-## peer_statistic.gd
-## ─────────────────────────────────────────────────────────────────────────────
-## Client-seitige Netzwerkstatistik.
-##
-## Hängt sich automatisch in folgende Signale ein:
-##   • LowLvlNetworkHandler.on_client_packet         → Empfangs-Zähler + Pong-Erkennung
-##   • LowLvlNetworkHandler.one_connected_to_server  → Verbindungs-Event
-##   • LowLvlNetworkHandler.one_disconnected_from_server → Trennungs-Event
-##   • ClientNetworkGlobales.player_joined_lobby     → Lobby-Eintritte
-##   • ClientNetworkGlobales.player_left_lobby       → Lobby-Austritte
-##   • ClientNetworkGlobales.player_died             → Todes-Ereignisse
-##   • ClientNetworkGlobales.game_over               → Spielende
-##   • ClientNetworkGlobales.game_start_received     → Spielstart
-##
-## Ping/RTT:
-##   send_ping() schickt ein PING-Paket an den Server.
-##   Der Server muss es mit einem PONG-Paket beantworten (siehe HostStatistic).
-##   Die RTT wird automatisch in dump() mit ausgegeben.
-##
-##   Automatisches Pingen: @export var ping_interval (Sekunden, 0 = deaktiviert)
-##
-## Empfohlene Einrichtung: Als Autoload unter dem Namen "PeerStatistic" eintragen.
-## ─────────────────────────────────────────────────────────────────────────────
 class_name PeerStatistic extends NetworkStatistic
 
 
@@ -126,6 +103,7 @@ func track_sent(data: PackedByteArray) -> void:
 ## Sendet ein Ping-Paket an den Server und startet die RTT-Messung.
 ## Wird automatisch aufgerufen wenn ping_interval > 0.
 func send_ping() -> void:
+	_check_ping_timeout()
 	if not is_connected or _ping_pending:
 		return
 	var timestamp: int = _start_ping()
@@ -135,7 +113,7 @@ func send_ping() -> void:
 	buf.encode_u8(0, PacketInfo.PACKET_TYPE.PING)
 	buf.encode_s64(1, timestamp)
 	track_sent(buf)
-	LowLvlNetworkHandler.server_peer.send(0, buf, ENetPacketPeer.FLAG_UNSEQUENCED)
+	LowLvlNetworkHandler.server_peer.send(0, buf, ENetPacketPeer.FLAG_RELIABLE)
 
 
 ## Gibt den vollständigen Statistik-Report in der Konsole aus.

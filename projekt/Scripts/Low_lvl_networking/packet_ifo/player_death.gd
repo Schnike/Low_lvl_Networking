@@ -7,7 +7,7 @@ var rotation: float
 static func create(id: int) -> PlayerDeath:
 	var info: PlayerDeath = PlayerDeath.new()
 	info.packet_type = PACKET_TYPE.PLAYER_DEATH
-	info.flag = ENetPacketPeer.FLAG_UNSEQUENCED
+	info.flag = ENetPacketPeer.FLAG_RELIABLE
 	info.id = id
 	return info
 	

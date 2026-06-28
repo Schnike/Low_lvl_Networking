@@ -49,8 +49,6 @@ func on_client_packet(data: PackedByteArray) -> void:
 			_handle_lobby_state(data)
 		PacketInfo.PACKET_TYPE.PLAYER_LEFT:
 			_handle_player_left(data)
-		PacketInfo.PACKET_TYPE.GAME_START:
-			game_start_received.emit()
 		PacketInfo.PACKET_TYPE.PLAYER_DEATH:
 			var death := PlayerDeath.create_from_data(data)
 			player_died.emit(death.id)
@@ -58,6 +56,10 @@ func on_client_packet(data: PackedByteArray) -> void:
 			var go := GameOver.create_from_data(data)
 			var winner_name: String = lobby_players.get(go.winner_id, "Unbekannt")
 			game_over.emit(winner_name)
+		PacketInfo.PACKET_TYPE.PING:
+			pass
+		PacketInfo.PACKET_TYPE.PONG:
+			pass
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
 			
