@@ -59,6 +59,14 @@ var ping_lost: int = 0
 ## Timeout (ms), nach dem ein unbeantworteter Ping als verloren gilt.
 const PING_TIMEOUT_MS: int = 2000
 
+var enet_sent_bytes: int   = 0
+
+var enet_recv_bytes: int   = 0
+
+var enet_sent_packets: int = 0
+
+var enet_recv_packets: int = 0
+
 # ── Lifecycle ─────────────────────────────────────────────────────────────────
 
 func _ready() -> void:
@@ -143,6 +151,23 @@ func _finish_ping(send_timestamp: int) -> void:
 
 	_log_header("RTT: %.1f ms  (Ø %.1f ms, min %.1f ms, max %.1f ms)" \
 		% [last_rtt_ms, avg_rtt_ms, min_rtt_ms, max_rtt_ms])
+
+## Liest die seit dem letzten Aufruf angefallenen ENet-Transportwerte aus
+## (pop_statistic() setzt die internen Zähler dabei zurück) und summiert sie auf.
+func _poll_enet_stats(conn: ENetConnection) -> void:
+	if conn == null:
+		return
+	enet_sent_bytes   += int(conn.pop_statistic(ENetConnection.HOST_TOTAL_SENT_DATA))
+	enet_recv_bytes   += int(conn.pop_statistic(ENetConnection.HOST_TOTAL_RECEIVED_DATA))
+	enet_sent_packets += int(conn.pop_statistic(ENetConnection.HOST_TOTAL_SENT_PACKETS))
+	enet_recv_packets += int(conn.pop_statistic(ENetConnection.HOST_TOTAL_RECEIVED_PACKETS))
+
+func _dump_enet_stats() -> void:
+	_log_line("")
+	_log_line("ENet gesendet  : %s  (%d UDP-Pakete)" \
+		% [_format_bytes(enet_sent_bytes), enet_sent_packets])
+	_log_line("ENet empfangen : %s  (%d UDP-Pakete)" \
+		% [_format_bytes(enet_recv_bytes), enet_recv_packets])
 
 ## Verwirft einen unbeantworteten Ping, damit ein verlorenes Pong
 ## das Pingen nicht dauerhaft blockiert.

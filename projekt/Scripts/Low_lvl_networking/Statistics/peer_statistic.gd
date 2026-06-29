@@ -151,11 +151,12 @@ func dump() -> void:
 
 func _on_client_packet(data: PackedByteArray) -> void:
 	_count_received(data)
-	# Pong erkennen: PACKET_TYPE.PONG + 8-Byte-Timestamp
 	if data.size() >= 9 and data.decode_u8(0) == PacketInfo.PACKET_TYPE.PONG:
 		var ts: int = data.decode_s64(1)
 		_finish_ping(ts)
-
+	elif data.size() >= 1 and data.decode_u8(0) == PacketInfo.PACKET_TYPE.STAT_DUMP:
+		_log_header("──────── SYNCHRONER DUMP (vom Host) ────────")
+		dump()
 
 func _on_connected() -> void:
 	is_connected  = true

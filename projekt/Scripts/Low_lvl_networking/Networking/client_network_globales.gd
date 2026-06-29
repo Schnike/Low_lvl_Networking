@@ -60,6 +60,8 @@ func on_client_packet(data: PackedByteArray) -> void:
 			pass
 		PacketInfo.PACKET_TYPE.PONG:
 			pass
+		PacketInfo.PACKET_TYPE.STAT_DUMP:
+			pass
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
 			

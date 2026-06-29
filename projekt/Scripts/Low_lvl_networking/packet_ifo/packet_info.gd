@@ -13,6 +13,7 @@ enum PACKET_TYPE {
 	PLAYER_DEATH    = 9,  # Beide  → Server: Spieler gestorben
 	PING = 10,
 	PONG = 11,
+	STAT_DUMP = 12,
 }
 
 var packet_type: PACKET_TYPE

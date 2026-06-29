@@ -14,8 +14,8 @@ res://Objects/Astroids/object_spawner.tscn::f08f61bb83eac48867c7163f0d291ece::17
 res://Objects/Laser/LaserHandler.tscn::2ab1e0161c3c90f88be120e0be5a783a::1779566225::res://.godot/exported/133200997/export-c01c56b190dcba2868deac964976c44b-LaserHandler.scn
 res://Objects/Laser/laser_blue.tscn::f4f028d3bc887ab4ce933e77996d3080::1779566220::res://.godot/exported/133200997/export-15d176b0f3349e474b37f36c1afa86d0-laser_blue.scn
 res://Objects/Laser/laser_handler.tscn::1329e144370ff35fd6d07901931dacd5::1779566225::res://.godot/exported/133200997/export-02c59e20cd497c4edd54a4c994f4a9e0-laser_handler.scn
-res://Objects/Player/player.tscn::4dc4e931ce8fdb75fdaae08477fcb217::1782666093::res://.godot/exported/133200997/export-1d6ddfa15260153584652ed5e396b224-player.scn
+res://Objects/Player/player.tscn::4dc4e931ce8fdb75fdaae08477fcb217::1782731864::res://.godot/exported/133200997/export-1d6ddfa15260153584652ed5e396b224-player.scn
 res://Scene/GAME_SCENE.tscn::887c40e536d91204550d90ad20b4a0f9::1781985963::res://.godot/exported/133200997/export-da3a78f9ac2641eb17d765f09b32a418-GAME_SCENE.scn
 res://Scene/MENU_SCENE.tscn::6250dc95affd20b818860e43d5f5d7ce::1779566174::res://.godot/exported/133200997/export-5ca7def36f88ea8ecf8dec39b4d2ece1-MENU_SCENE.scn
 res://Scene/WAITING_ROOM_SCENE.tscn::c48db78284e3215dc862732d95a83fb6::1779704203::res://.godot/exported/133200997/export-ec1c5f8658f3e97fd4925a6ee9f81f79-WAITING_ROOM_SCENE.scn
-res://Scripts/Shader/sky.tres::50f122109202ed810d336b41873b8813::1782663628::res://.godot/exported/133200997/export-6d1b0562b2dafba371fe52d3b50fc6bc-sky.res
+res://Scripts/Shader/sky.tres::50f122109202ed810d336b41873b8813::1782730886::res://.godot/exported/133200997/export-6d1b0562b2dafba371fe52d3b50fc6bc-sky.res

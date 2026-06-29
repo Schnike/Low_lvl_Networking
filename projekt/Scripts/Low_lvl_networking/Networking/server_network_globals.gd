@@ -50,6 +50,8 @@ func one_server_packet(peer_id: int, data: PackedByteArray) -> void:
 			pass
 		PacketInfo.PACKET_TYPE.PONG:
 			pass
+		PacketInfo.PACKET_TYPE.STAT_DUMP:
+			pass
 		_:
 			push_error("Packet type with index ", data[0], " unhandled!")
 

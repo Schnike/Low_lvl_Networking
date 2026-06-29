@@ -25,7 +25,22 @@ func _init_as_host(first_peer_id: int) -> void:
 	_connect_signals()
 	_on_peer_connected(first_peer_id)
 
+func _input(event: InputEvent) -> void:
+	if not LowLvlNetworkHandler.is_server:
+		return
+	if event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == KEY_F9:
+		_trigger_synced_dump()
 
+
+func _trigger_synced_dump() -> void:
+	var buf := PackedByteArray()
+	buf.resize(1)
+	buf.encode_u8(0, PacketInfo.PACKET_TYPE.STAT_DUMP)
+	track_sent(buf)
+	LowLvlNetworkHandler.connection.broadcast(0, buf, ENetPacketPeer.FLAG_RELIABLE)
+	_log_header("──────── SYNCHRONER DUMP (F9) ────────")
+	dump()
 # ── Signal-Verbindungen ───────────────────────────────────────────────────────
 
 func _connect_signals() -> void:
@@ -68,7 +83,8 @@ func dump() -> void:
 	if not last_winner.is_empty():
 		_log_line("Letzter Sieger            : %s" % last_winner)
 	_log_line("")
-
+	_poll_enet_stats(LowLvlNetworkHandler.connection)
+	_dump_enet_stats()
 	_dump_packet_table()
 	_log_separator()
 
