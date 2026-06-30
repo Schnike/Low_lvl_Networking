@@ -27,18 +27,12 @@ func _ready() -> void:
 		LowLvlNetworkHandler.one_disconnected_from_server.connect(_on_disconnected)
 		_rebuild_from.call_deferred(ClientNetworkGlobales.lobby_players)
 
-# ── Lobby Events ───────────────────────────────────────────────────────────
 
 func _on_player_joined(peer_id: int, player_name: String) -> void:
 	_add_entry(peer_id, player_name)
 	print("player "+player_name+" joined")
 	_update_count()
 
-func _on_player_left(peer_id: int) -> void:
-	for child in player_list.get_children():
-		if child.get_meta("peer_id", -1) == peer_id:
-			child.queue_free()
-	_update_count()
 
 func _on_game_start(map_seed: int) -> void:
 	if LowLvlNetworkHandler.is_server:
@@ -49,16 +43,14 @@ func _on_game_start(map_seed: int) -> void:
 
 func _on_disconnected() -> void:
 	get_tree().change_scene_to_file(MENU_SCENE)
-
-# ── Spielerliste ───────────────────────────────────────────────────────────
-
+	
 func _rebuild_from(players: Dictionary) -> void:
 	for child in player_list.get_children():
 		child.free()
 	for pid in players:
 		_add_entry(pid, players[pid])
 	_update_count()
-
+	
 func _add_entry(peer_id: int, player_name: String) -> void:
 	for child in player_list.get_children():
 		if child.get_meta("peer_id", -1) == peer_id:
@@ -68,7 +60,13 @@ func _add_entry(peer_id: int, player_name: String) -> void:
 	label.text = "%s%s" % [player_name, "  👑" if is_host else ""]
 	label.set_meta("peer_id", peer_id)
 	player_list.add_child(label)
-
+	
+func _on_player_left(peer_id: int) -> void:
+	for child in player_list.get_children():
+		if child.get_meta("peer_id", -1) == peer_id:
+			child.queue_free()
+	_update_count()
+	
 func _update_count() -> void:
 	var count: int
 	if LowLvlNetworkHandler.is_server:
@@ -78,7 +76,6 @@ func _update_count() -> void:
 	print("Player Count: ", count)
 	player_count_label.text = "Spieler: %d" % count
 
-# ── Button Events ──────────────────────────────────────────────────────────
 
 func _on_start_button_pressed() -> void:
 	ServerNetworkGlobals.start_game()
